@@ -1,0 +1,30 @@
+base <http://example.com/gare/>
+PREFIX ex: <http://example.org/>
+PREFIX schema: <http://schema.org/>
+PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# `[nom, code_UIC, code_commune, position_geographie, trigramme]`
+
+CONSTRUCT {
+    ?gare a schema:Gare ;
+        schema:name ?nom ;
+        schema:codeUIC ?uic ;
+        schema:codeTrigramme ?trigramme ;
+        schema:appartientA ?commune ;
+        geo:lat ?lat ;
+        geo:long ?long .
+}
+WHERE {
+  BIND( COALESCE(?Code_s__UIC, ?Code_s_UIC, ?Codes_UIC, ?Code_s_UICS, ?Trigramme) AS ?uicCandidate )
+  BIND( IRI(CONCAT("http://example.org/gare/", STR(?uicCandidate))) AS ?gare )
+  BIND( REPLACE(STR(?Nom), "^\\uFEFF", "") AS ?nom )
+  BIND( ?Trigramme AS ?trigramme )
+  BIND( ?uicCandidate AS ?uic )
+  BIND( IRI(CONCAT("http://example.org/commune/", STR(?Code_commune))) AS ?commune )
+  BIND( REPLACE(STR(?Position_géographique), "\\s+", "", "i") AS ?pos_no_space )
+  BIND( STRBEFORE(?pos_no_space, ",") AS ?lat_str )
+  BIND( STRAFTER(?pos_no_space, ",") AS ?long_str )
+  BIND( IF(STRLEN(?lat_str) > 0, STRDT(?lat_str, xsd:float), "") AS ?lat )
+  BIND( IF(STRLEN(?long_str) > 0, STRDT(?long_str, xsd:float), "") AS ?long )
+}
