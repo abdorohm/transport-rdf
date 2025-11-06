@@ -1,0 +1,43 @@
+base <http://example.com/commune/>
+PREFIX ex: <http://example.org/>
+PREFIX schema: <http://schema.org/>
+PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# [
+#    code_insee, nom_standard, url_wikipedia, latitude_centre, longitude_centre, 
+#    dep_code, reg_code, population, superficie_km2, densite, altitude_moyenne, 
+#    typecom_texte, gentile, url_villedereve ]
+
+CONSTRUCT {
+    ?commune a schema:City ;
+        schema:name ?nom ;
+        geo:lat ?latitude ;
+        geo:long ?longitude ;
+        schema:identifier ?code_insee ;
+        schema:sameAs ?wikipedia ;
+        schema:area ?superficie ;
+        schema:population ?pop ;
+        schema:containedIn ?region ;
+        schema:containedIn ?departement ;
+        schema:elevation ?alt ;
+        schema:peopleNamed ?gentile ;
+        schema:density ?dens ;
+        schema:typeCom ?typeCom ;
+        schema:villeDeRevePage ?villeDeReve .
+}
+WHERE {
+    BIND(IRI(CONCAT("http://example.org/commune/", ?code_insee)) AS ?commune)
+    BIND(?nom_standard AS ?nom)
+    BIND(?latitude_centre AS ?latitude)
+    BIND(?longitude_centre AS ?longitude)
+    BIND(?url_wikipedia AS ?wikipedia)
+    BIND(?superficie_km2 AS ?superficie)
+    BIND(?typecom_texte AS ?typeCom)
+    BIND(?url_villedereve AS ?villeDeReve)
+    BIND(STRDT(?population, xsd:integer) AS ?pop)
+    BIND(STRDT(?densite, xsd:decimal) AS ?dens)
+    BIND(STRDT(?altitude_moyenne, xsd:decimal) AS ?alt)
+    BIND(IRI(CONCAT("http://example.org/region/", ?reg_code)) AS ?region)
+    BIND(IRI(CONCAT("http://example.org/departement/", ?dep_code)) AS ?departement)
+}
