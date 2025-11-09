@@ -27,8 +27,10 @@ C:.
 
 ## Exécuter les tarql
 
-`Attention les chemins acceptés sont les chemins absolus`
-
 ```bash
-tarql [n-triples] [--delimiter ";"] ['encoding "UTF-8'] "absolute_path/to/.rq" "absolute_path/to/.csv" [> output.rdf]
+tarql [--ntriples] [--delimiter ";"] ['encoding "UTF-8'] "absolute_path/to/.rq" "absolute_path/to/.csv" [> output.rdf]
+```
+Exemple pour gares.rdf:
+```bash
+tarql --ntriples --delimiter ";" --encoding "UTF-8" "tarql\gares.rq" "data\gares-de-voyageurs.csv"
 ```
