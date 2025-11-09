@@ -11,7 +11,7 @@ CONSTRUCT {
         schema:name ?nom ;
         schema:codeUIC ?uic ;
         schema:codeTrigramme ?trigramme ;
-        schema:appartientA ?commune ;
+        schema:locatedIn ?commune ;
         geo:lat ?lat ;
         geo:long ?long .
 }
