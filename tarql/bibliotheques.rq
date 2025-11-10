@@ -3,6 +3,7 @@ PREFIX schema: <http://schema.org/>
 PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX ex: <http://example.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 CONSTRUCT {
   ?biblio a schema:Library ;
@@ -19,12 +20,16 @@ CONSTRUCT {
   ?adresseURI a schema:PostalAddress ;
       schema:streetAddress ?adresse ;
       schema:addressLocality ?ville .
+
+  ?commune a schema:Place ;
+      rdfs:seeAlso ?commune_insee_page .
 }
 
 WHERE {
   BIND(IRI(CONCAT("http://example.com/bibliotheque/", ENCODE_FOR_URI(?Code_bib))) AS ?biblio)
   BIND(IRI(CONCAT("http://example.com/adresse/", ENCODE_FOR_URI(?Code_bib))) AS ?adresseURI)
-  BIND(IRI(CONCAT("http://example.com/commune/", ?code_insee_commune)) AS ?commune)
+  BIND(IRI(CONCAT("https://id.insee.fr/geo/commune/", ?code_insee_commune)) AS ?commune)
+  BIND(IRI(CONCAT("https://www.insee.fr/fr/metadonnees/cog/commune/COM", ?code_insee_commune)) AS ?commune_insee_page)
   
   BIND(COALESCE(STR(?nom_de_l_etablissement), "") AS ?nom)
   BIND(COALESCE(STR(?Adresse), "") AS ?adresse)

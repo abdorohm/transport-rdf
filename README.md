@@ -34,3 +34,11 @@ Exemple pour gares.rdf:
 ```bash
 tarql --ntriples --delimiter ";" --encoding "UTF-8" "tarql\gares.rq" "data\gares-de-voyageurs.csv"
 ```
+
+```bash
+Start-Process -FilePath tarql -ArgumentList '--encoding','UTF-8','tarql/communes.rq','data/communes-france-2025.csv' -NoNewWindow -RedirectStandardOutput communes.ttl -Wait  
+```
+
+```bash
+Start-Process -FilePath tarql -ArgumentList '--delimiter','";"','--encoding','UTF-8','tarql/gares.rq','data/gares-de-voyageurs.csv' -NoNewWindow -RedirectStandardOutput gares.ttl -Wait
+```

@@ -3,6 +3,7 @@ PREFIX ex: <http://example.org/>
 PREFIX schema: <http://schema.org/>
 PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 # `[nom, code_UIC, code_commune, position_geographie, trigramme]`
 
@@ -14,6 +15,8 @@ CONSTRUCT {
         schema:locatedIn ?commune ;
         geo:lat ?lat ;
         geo:long ?long .
+    ?commune a schema:Place ;
+        rdfs:seeAlso ?commune_insee_page .
 }
 WHERE {
   BIND( COALESCE(?Code_s__UIC, ?Code_s_UIC, ?Codes_UIC, ?Code_s_UICS, ?Trigramme) AS ?uicCandidate )
@@ -21,7 +24,8 @@ WHERE {
   BIND( REPLACE(STR(?Nom), "^\\uFEFF", "") AS ?nom )
   BIND( ?Trigramme AS ?trigramme )
   BIND( ?uicCandidate AS ?uic )
-  BIND( IRI(CONCAT("http://example.org/commune/", STR(?Code_commune))) AS ?commune )
+  BIND( IRI(CONCAT("https://id.insee.fr/geo/commune/", STR(?Code_commune))) AS ?commune )
+  BIND( IRI(CONCAT("https://www.insee.fr/fr/metadonnees/cog/commune/COM", STR(?Code_commune))) AS ?commune_insee_page )
   BIND( REPLACE(STR(?Position_géographique), "\\s+", "", "i") AS ?pos_no_space )
   BIND( STRBEFORE(?pos_no_space, ",") AS ?lat_str )
   BIND( STRAFTER(?pos_no_space, ",") AS ?long_str )
