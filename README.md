@@ -43,6 +43,10 @@ Start-Process -FilePath tarql -ArgumentList '--encoding','UTF-8','tarql/communes
 Start-Process -FilePath tarql -ArgumentList '--delimiter','";"','--encoding','UTF-8','tarql/gares.rq','data/gares-de-voyageurs.csv' -NoNewWindow -RedirectStandardOutput gares.ttl -Wait
 ```
 
+```bash
+Start-Process -FilePath tarql -ArgumentList '--delimiter','";"','--encoding','UTF-8','tarql/eglises.rq','data/eglises-de-france.csv' -NoNewWindow -RedirectStandardOutput eglises.ttl -Wait
+```
+
 Ensuite pour chercher les liens entre Insee, UIC vers Wikidata par exemple:
 
 ```sparql
@@ -55,9 +59,15 @@ WHERE {
 
 Pour Mérimée ID, voir P380
 ```sparql
-SELECT ?merimeeid ?wikidata WHERE {
-  ?wikidata wdt:P380 ?merimeeid. 
-  ?wikidata wdt:P17 wd:Q142 .   # pays = France
+SELECT ?merimee ?wikidata ?cdf
+WHERE {
+  ?wikidata wdt:P380 ?merimee .
+  ?wikidata wdt:P17 wd:Q142.
+  ?wikidata wdt:P31 wd:Q16970.
+
+  OPTIONAL {
+    ?wikidata wdt:P3963 ?cdf .
+  }
 }
 ```
 

@@ -1,5 +1,4 @@
-base <http://example.com/gare/>
-PREFIX ex: <http://example.org/>
+base <https://data.transport.data.gouv.fr/uic/>
 PREFIX schema: <http://schema.org/>
 PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -15,12 +14,10 @@ CONSTRUCT {
         schema:locatedIn ?commune ;
         geo:lat ?lat ;
         geo:long ?long .
-    ?commune a schema:Place ;
-        rdfs:seeAlso ?commune_insee_page .
 }
 WHERE {
   BIND( COALESCE(?Code_s__UIC, ?Code_s_UIC, ?Codes_UIC, ?Code_s_UICS, ?Trigramme) AS ?uicCandidate )
-  BIND( IRI(CONCAT("http://example.org/gare/", STR(?uicCandidate))) AS ?gare )
+  BIND( IRI(CONCAT("https://data.transport.data.gouv.fr/uic/", STR(?uicCandidate))) AS ?gare )
   BIND( REPLACE(STR(?Nom), "^\\uFEFF", "") AS ?nom )
   BIND( ?Trigramme AS ?trigramme )
   BIND( ?uicCandidate AS ?uic )

@@ -7,75 +7,42 @@ PREFIX schema: <http://schema.org/>
 CONSTRUCT {
   ?uri a schema:Church ;
     dct:identifier ?reference ;
-
     rdfs:label ?titre ;
     schema:alternateName ?vocable ;
     dct:type ?denomination ;
-
     geo:lat ?lat ;
     geo:long ?long ;
-    
-
     schema:address ?adresse ;
     schema:addressLocality ?commune ;
     schema:addressRegion ?region ;
-    
     dct:spatial ?inseeCode ;
-    
     dct:created ?datation ;
     dct:temporal ?siecle_principal ;
-    
     schema:description ?description ;
-    
     schema:additionalProperty ?nature_protection ;
-    
     rdfs:seeAlso ?liens_externes ;
-
     rdfs:seeAlso ?merimee_page ;
-    
     dct:modified ?date_maj .
 }
 FROM <file:data/eglises-de-france.csv>
 WHERE {
-  # URI basé sur la référence Mérimée (encodée) + page Mérimée humaine
-  BIND( IRI(CONCAT("http://data.culture.fr/thesaurus/resource/ark:/67717/", ENCODE_FOR_URI(STR(?Reference)))) AS ?uri )
+  # URI principal
+  BIND(URI(CONCAT("http://data.culture.fr/thesaurus/resource/ark:/67717/", ?Reference)) AS ?uri)
   BIND(?Reference AS ?reference)
-  BIND( IRI(CONCAT("https://pop.culture.gouv.fr/notice/merimee/", ENCODE_FOR_URI(STR(?Reference)))) AS ?merimee_page )
-  
-  # Simple, robust bindings (no undefined placeholder variables)
-  BIND(COALESCE(STR(?Titre_editorial_de_la_notice), "") AS ?titre_raw)
-  BIND(IF(STRLEN(?titre_raw) > 0, STRLANG(?titre_raw, "fr"), "") AS ?titre)
-
-  BIND(COALESCE(STR(?Vocable___pour_les_edifices_cultuels), "") AS ?vocable_raw)
-  BIND(IF(STRLEN(?vocable_raw) > 0, STRLANG(?vocable_raw, "fr"), "") AS ?vocable)
-
-  BIND(COALESCE(STR(?Denomination_de_l_edifice), "") AS ?denom_raw)
-  BIND(IF(STRLEN(?denom_raw) > 0, STRLANG(?denom_raw, "fr"), "") AS ?denomination)
-
-  BIND(COALESCE(STR(?coordonnees_au_format_WGS84), "") AS ?coords_raw)
-  # Trim whitespace before converting to decimal to avoid NumberFormatException
-  BIND(IF(CONTAINS(?coords_raw, ","), STRDT(REPLACE(STRBEFORE(?coords_raw, ","), "^\\s+|\\s+$", ""), xsd:decimal), "") AS ?lat)
-  BIND(IF(CONTAINS(?coords_raw, ","), STRDT(REPLACE(STRAFTER(?coords_raw, ","), "^\\s+|\\s+$", ""), xsd:decimal), "") AS ?long)
-
-  BIND(COALESCE(STR(?Adresse_forme_editoriale), "") AS ?adresse)
-  BIND(COALESCE(STR(?Commune_forme_editoriale), "") AS ?commune)
-
-  # Normalize region variable and coalesce
-  BIND(COALESCE(STR(?Région), "") AS ?region)
-
-  BIND(COALESCE(STR(?COG_Insee_lors_de_la_protection), "") AS ?inseeCode)
-
-  BIND(COALESCE(STR(?Datation_de_l_edifice), "") AS ?datation)
-  BIND(COALESCE(STR(?Siecle_de_la_campagne_principale_de_construction), "") AS ?siecle_principal)
-
-  BIND(COALESCE(STR(?Description_de_l_edifice), "") AS ?description)
-
-  BIND(COALESCE(STR(?Nature_de_la_protection), "") AS ?nature_protection)
-
-  # External links: try to create an IRI when present
-  BIND(COALESCE(STR(?Liens_externes), "") AS ?liens_externes_raw)
-  BIND(IF(STRLEN(?liens_externes_raw) > 0, IRI(?liens_externes_raw), "") AS ?liens_externes)
-
-  BIND(COALESCE(STR(?Date_de_la_derniere_mise_a_jour), "") AS ?date_maj_raw)
-  BIND(IF(STRLEN(?date_maj_raw) > 0, STRDT(?date_maj_raw, xsd:date), "") AS ?date_maj)
+  BIND(URI(CONCAT("https://pop.culture.gouv.fr/notice/merimee/", ?Reference)) AS ?merimee_page)
+  BIND(STRLANG(?Titre_editorial_de_la_notice, "fr") AS ?titre)
+  BIND(STRLANG(?Vocable___pour_les_edifices_cultuels, "fr") AS ?vocable)
+  BIND(STRLANG(?Denomination_de_l_edifice, "fr") AS ?denomination)
+  BIND(xsd:decimal(STRBEFORE(?coordonnees_au_format_WGS84, ",")) AS ?lat)
+  BIND(xsd:decimal(STRAFTER(?coordonnees_au_format_WGS84, ", ")) AS ?long)
+  BIND(?Adresse_forme_editoriale AS ?adresse)
+  BIND(?Commune_forme_editoriale AS ?commune)
+  BIND(?Région AS ?region)
+  BIND(?COG_Insee_lors_de_la_protection AS ?inseeCode)
+  BIND(?Datation_de_l_edifice AS ?datation)
+  BIND(?Siecle_de_la_campagne_principale_de_construction AS ?siecle_principal)
+  BIND(?Description_de_l_edifice AS ?description)
+  BIND(?Nature_de_la_protection AS ?nature_protection)
+  BIND(URI(?Liens_externes) AS ?liens_externes)
+  BIND(xsd:date(?Date_de_la_derniere_mise_a_jour) AS ?date_maj)
 }
