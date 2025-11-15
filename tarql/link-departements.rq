@@ -1,0 +1,12 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?dep_uri owl:sameAs ?wikidata_uri ;
+               owl:sameAs ?geonames_uri .
+}
+WHERE {
+  BIND(URI(CONCAT("https://id.insee.fr/geo/departement/", ?codeInsee)) AS ?dep_uri)
+  BIND(URI(?departement) AS ?wikidata_uri)
+  BIND(URI(CONCAT("https://sws.geonames.org/", ?geonamesId, "/")) AS ?geonames_uri)
+}

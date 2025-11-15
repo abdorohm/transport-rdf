@@ -1,0 +1,12 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?commune_uri owl:sameAs ?wikidata_uri ;
+               owl:sameAs ?geonames_uri .
+}
+WHERE {
+  BIND(URI(CONCAT("https://id.insee.fr/geo/commune/", ?insee)) AS ?commune_uri)
+  BIND(URI(?wikidata) AS ?wikidata_uri)
+  BIND(URI(CONCAT("https://sws.geonames.org/", ?geonames, "/")) AS ?geonames_uri)
+}
