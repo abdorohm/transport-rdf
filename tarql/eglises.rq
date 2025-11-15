@@ -26,7 +26,6 @@ CONSTRUCT {
 }
 FROM <file:data/eglises-de-france.csv>
 WHERE {
-  # URI principal
   BIND(URI(CONCAT("http://data.culture.fr/thesaurus/resource/ark:/67717/", ?Reference)) AS ?uri)
   BIND(?Reference AS ?reference)
   BIND(URI(CONCAT("https://pop.culture.gouv.fr/notice/merimee/", ?Reference)) AS ?merimee_page)
@@ -36,9 +35,7 @@ WHERE {
   BIND(xsd:decimal(STRBEFORE(?coordonnees_au_format_WGS84, ",")) AS ?lat)
   BIND(xsd:decimal(STRAFTER(?coordonnees_au_format_WGS84, ", ")) AS ?long)
   BIND(?Adresse_forme_editoriale AS ?adresse)
-  BIND(?Commune_forme_editoriale AS ?commune)
-  BIND(?Région AS ?region)
-  BIND(?COG_Insee_lors_de_la_protection AS ?inseeCode)
+  BIND(URI(CONCAT("https://id.insee.fr/geo/commune/", ?COG_Insee_lors_de_la_protection)) AS ?commune_uri)
   BIND(?Datation_de_l_edifice AS ?datation)
   BIND(?Siecle_de_la_campagne_principale_de_construction AS ?siecle_principal)
   BIND(?Description_de_l_edifice AS ?description)
