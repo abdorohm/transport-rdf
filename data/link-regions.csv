@@ -1,0 +1,38 @@
+region,regionLabel,codeInsee,geonamesId
+http://www.wikidata.org/entity/Q17012,Guadeloupe,01,3579143
+http://www.wikidata.org/entity/Q17054,Martinique,02,3570311
+http://www.wikidata.org/entity/Q3769,Guyane,03,3381670
+http://www.wikidata.org/entity/Q3769,Guyane,03,6690606
+http://www.wikidata.org/entity/Q17070,La Réunion,04,935317
+http://www.wikidata.org/entity/Q17063,Mayotte,06,1024031
+http://www.wikidata.org/entity/Q13917,Île-de-France,11,3012874
+http://www.wikidata.org/entity/Q14103,Champagne-Ardenne,21,3027257
+http://www.wikidata.org/entity/Q13950,Picardie,22,2987375
+http://www.wikidata.org/entity/Q16961,Haute-Normandie,23,3013756
+http://www.wikidata.org/entity/Q13947,Centre-Val de Loire,24,3027939
+http://www.wikidata.org/entity/Q16954,Basse-Normandie,25,3034693
+http://www.wikidata.org/entity/Q1173,Bourgogne,26,3030967
+http://www.wikidata.org/entity/Q18578267,Bourgogne-Franche-Comté,27,11071619
+http://www.wikidata.org/entity/Q18677875,Normandie,28,11071621
+http://www.wikidata.org/entity/Q16987,Nord-Pas-de-Calais,31,2990119
+http://www.wikidata.org/entity/Q18677767,Hauts-de-France,32,11071624
+http://www.wikidata.org/entity/Q22248793,Lorraine,41,
+http://www.wikidata.org/entity/Q22010895,région Alsace,42,
+http://www.wikidata.org/entity/Q60846019,Franche-Comté,43,
+http://www.wikidata.org/entity/Q18677983,Grand Est,44,11071622
+http://www.wikidata.org/entity/Q16994,Pays de la Loire,52,2988289
+http://www.wikidata.org/entity/Q12130,Bretagne,53,3030293
+http://www.wikidata.org/entity/Q17009,Poitou-Charentes,54,2986492
+http://www.wikidata.org/entity/Q1179,Aquitaine,72,3037350
+http://www.wikidata.org/entity/Q16393,Midi-Pyrénées,73,2993955
+http://www.wikidata.org/entity/Q1190,Limousin,74,2998268
+http://www.wikidata.org/entity/Q18678082,Nouvelle-Aquitaine,75,11071620
+http://www.wikidata.org/entity/Q18678265,Occitanie,76,11071623
+http://www.wikidata.org/entity/Q463,Rhône-Alpes,82,2983751
+http://www.wikidata.org/entity/Q1152,Auvergne,83,
+http://www.wikidata.org/entity/Q24082791,Auvergne,83,3035876
+http://www.wikidata.org/entity/Q18338206,Auvergne-Rhône-Alpes,84,11071625
+http://www.wikidata.org/entity/Q17005,Languedoc-Roussillon,91,3007670
+http://www.wikidata.org/entity/Q124954445,Provence-Côte d'Azur-Corse,92,
+http://www.wikidata.org/entity/Q15104,Provence-Alpes-Côte d'Azur,93,2985244
+http://www.wikidata.org/entity/Q14112,Corse,94,

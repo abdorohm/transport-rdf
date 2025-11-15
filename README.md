@@ -79,3 +79,27 @@ SELECT ?insee ?wikidata ?geonames ?bnf WHERE {
   ?wikidata wdt:P268 ?bnf.
 }
 ```
+
+```sparql
+
+SELECT ?departement ?departementLabel ?codeInsee ?geonamesId WHERE {
+  ?departement wdt:P31 wd:Q6465 .  # Instance de département français
+  ?departement wdt:P2586 ?codeInsee .  # Code INSEE du département
+  ?departement wdt:P1566 ?geonamesId .  # Identifiant GeoNames
+  
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr". }
+}
+ORDER BY ?codeInsee
+```
+
+```sparql
+SELECT ?region ?regionLabel ?codeInsee ?geonamesId WHERE {
+  ?region wdt:P31 wd:Q36784 .  # Instance de région française
+  ?region wdt:P2585 ?codeInsee .  # Code INSEE de la région
+  
+  OPTIONAL { ?region wdt:P1566 ?geonamesId . }  # Identifiant GeoNames (optionnel)
+  
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr". }
+}
+ORDER BY ?codeInsee
+```
