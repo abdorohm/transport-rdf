@@ -52,3 +52,13 @@ WHERE {
   ?wikidata wdt:P17 wd:Q142 .   # pays = France
 }
 ```
+
+Pour Mérimée ID, voir P380
+```sparql
+SELECT ?merimeeid ?wikidata WHERE {
+  ?wikidata wdt:P380 ?merimeeid. 
+  ?wikidata wdt:P17 wd:Q142 .   # pays = France
+}
+```
+
+Pour code commune INSEE, voir P374

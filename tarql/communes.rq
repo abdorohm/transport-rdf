@@ -27,7 +27,7 @@ CONSTRUCT {
         schema:villeDeRevePage ?villeDeReve .
 }
 WHERE {
-    BIND(IRI(CONCAT("http://example.org/commune/", ?code_insee)) AS ?commune)
+    BIND(IRI(CONCAT("https://id.insee.fr/geo/commune/", STR(?code_insee))) AS ?commune)
     BIND(?nom_standard AS ?nom)
     BIND(?latitude_centre AS ?latitude)
     BIND(?longitude_centre AS ?longitude)
