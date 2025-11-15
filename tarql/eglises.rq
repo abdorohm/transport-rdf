@@ -24,7 +24,6 @@ CONSTRUCT {
     rdfs:seeAlso ?merimee_page ;
     dct:modified ?date_maj .
 }
-FROM <file:data/eglises-de-france.csv>
 WHERE {
   BIND(URI(CONCAT("http://data.culture.fr/thesaurus/resource/ark:/67717/", ?Reference)) AS ?uri)
   BIND(?Reference AS ?reference)
