@@ -28,11 +28,11 @@ C:.
 ## Exécuter les tarql
 
 ```bash
-tarql [--ntriples] [--delimiter ";"] ['encoding "UTF-8'] "absolute_path/to/.rq" "absolute_path/to/.csv" [> output.rdf]
+tarql [--delimiter ";"] ['encoding "UTF-8'] "absolute_path/to/.rq" "absolute_path/to/.csv" [> output.rdf]
 ```
 Exemple pour gares.rdf:
 ```bash
-tarql --ntriples --delimiter ";" --encoding "UTF-8" "tarql\gares.rq" "data\gares-de-voyageurs.csv"
+tarql --delimiter ";" --encoding "UTF-8" "tarql\gares.rq" "data\gares-de-voyageurs.csv"
 ```
 
 ```bash
@@ -41,4 +41,14 @@ Start-Process -FilePath tarql -ArgumentList '--encoding','UTF-8','tarql/communes
 
 ```bash
 Start-Process -FilePath tarql -ArgumentList '--delimiter','";"','--encoding','UTF-8','tarql/gares.rq','data/gares-de-voyageurs.csv' -NoNewWindow -RedirectStandardOutput gares.ttl -Wait
+```
+
+Ensuite pour chercher les liens entre Insee, UIC vers Wikidata par exemple:
+
+```sparql
+SELECT ?uic ?wikidata
+WHERE {
+  ?wikidata wdt:P722 ?uic .
+  ?wikidata wdt:P17 wd:Q142 .   # pays = France
+}
 ```
