@@ -62,3 +62,10 @@ SELECT ?merimeeid ?wikidata WHERE {
 ```
 
 Pour code commune INSEE, voir P374
+```sparql
+SELECT ?insee ?wikidata ?geonames ?bnf WHERE {
+  ?wikidata wdt:P374 ?insee. 
+  ?wikidata wdt:P1566 ?geonames .
+  ?wikidata wdt:P268 ?bnf.
+}
+```

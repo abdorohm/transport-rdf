@@ -1,13 +1,7 @@
-base <http://example.com/commune/>
-PREFIX ex: <http://example.org/>
+base <https://id.insee.fr/geo/>
 PREFIX schema: <http://schema.org/>
 PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-
-# [
-#    code_insee, nom_standard, url_wikipedia, latitude_centre, longitude_centre, 
-#    dep_code, reg_code, population, superficie_km2, densite, altitude_moyenne, 
-#    typecom_texte, gentile, url_villedereve ]
 
 CONSTRUCT {
     ?commune a schema:City ;
@@ -38,6 +32,8 @@ WHERE {
     BIND(STRDT(?population, xsd:integer) AS ?pop)
     BIND(STRDT(?densite, xsd:decimal) AS ?dens)
     BIND(STRDT(?altitude_moyenne, xsd:decimal) AS ?alt)
-    BIND(IRI(CONCAT("http://example.org/region/", ?reg_code)) AS ?region)
-    BIND(IRI(CONCAT("http://example.org/departement/", ?dep_code)) AS ?departement)
+
+    BIND(IRI(CONCAT("https://id.insee.fr/geo/region/", STR(?reg_code))) AS ?region)
+    BIND(IRI(CONCAT("https://id.insee.fr/geo/departement/", STR(?dep_code))) AS ?departement)
 }
+
