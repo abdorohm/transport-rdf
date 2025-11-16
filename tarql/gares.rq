@@ -18,7 +18,7 @@ CONSTRUCT {
 WHERE {
   BIND( COALESCE(?Code_s__UIC, ?Code_s_UIC, ?Codes_UIC, ?Code_s_UICS, ?Trigramme) AS ?uicCandidate )
   BIND( IRI(CONCAT("https://data.transport.data.gouv.fr/uic/", STR(?uicCandidate))) AS ?gare )
-  BIND( REPLACE(STR(?Nom), "^\\uFEFF", "") AS ?nom )
+  BIND( ?Nom AS ?nom )
   BIND( ?Trigramme AS ?trigramme )
   BIND( ?uicCandidate AS ?uic )
   BIND( IRI(CONCAT("https://id.insee.fr/geo/commune/", STR(?Code_commune))) AS ?commune )
