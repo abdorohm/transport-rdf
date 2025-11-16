@@ -4,138 +4,175 @@
 
 <https://id.insee.fr/geo/region/01>
         owl:sameAs  <http://www.wikidata.org/entity/Q17012> ;
-        owl:sameAs  <https://sws.geonames.org/3579143/> .
+        owl:sameAs  <https://sws.geonames.org/3579143/> ;
+        rdfs:label  "Guadeloupe" .
 
 <https://id.insee.fr/geo/region/02>
         owl:sameAs  <http://www.wikidata.org/entity/Q17054> ;
-        owl:sameAs  <https://sws.geonames.org/3570311/> .
+        owl:sameAs  <https://sws.geonames.org/3570311/> ;
+        rdfs:label  "Martinique" .
 
 <https://id.insee.fr/geo/region/03>
         owl:sameAs  <http://www.wikidata.org/entity/Q3769> ;
         owl:sameAs  <https://sws.geonames.org/3381670/> ;
+        rdfs:label  "Guyane" ;
         owl:sameAs  <http://www.wikidata.org/entity/Q3769> ;
-        owl:sameAs  <https://sws.geonames.org/6690606/> .
+        owl:sameAs  <https://sws.geonames.org/6690606/> ;
+        rdfs:label  "Guyane" .
 
 <https://id.insee.fr/geo/region/04>
         owl:sameAs  <http://www.wikidata.org/entity/Q17070> ;
-        owl:sameAs  <https://sws.geonames.org/935317/> .
+        owl:sameAs  <https://sws.geonames.org/935317/> ;
+        rdfs:label  "La Réunion" .
 
 <https://id.insee.fr/geo/region/06>
         owl:sameAs  <http://www.wikidata.org/entity/Q17063> ;
-        owl:sameAs  <https://sws.geonames.org/1024031/> .
+        owl:sameAs  <https://sws.geonames.org/1024031/> ;
+        rdfs:label  "Mayotte" .
 
 <https://id.insee.fr/geo/region/11>
         owl:sameAs  <http://www.wikidata.org/entity/Q13917> ;
-        owl:sameAs  <https://sws.geonames.org/3012874/> .
+        owl:sameAs  <https://sws.geonames.org/3012874/> ;
+        rdfs:label  "Île-de-France" .
 
 <https://id.insee.fr/geo/region/21>
         owl:sameAs  <http://www.wikidata.org/entity/Q14103> ;
-        owl:sameAs  <https://sws.geonames.org/3027257/> .
+        owl:sameAs  <https://sws.geonames.org/3027257/> ;
+        rdfs:label  "Champagne-Ardenne" .
 
 <https://id.insee.fr/geo/region/22>
         owl:sameAs  <http://www.wikidata.org/entity/Q13950> ;
-        owl:sameAs  <https://sws.geonames.org/2987375/> .
+        owl:sameAs  <https://sws.geonames.org/2987375/> ;
+        rdfs:label  "Picardie" .
 
 <https://id.insee.fr/geo/region/23>
         owl:sameAs  <http://www.wikidata.org/entity/Q16961> ;
-        owl:sameAs  <https://sws.geonames.org/3013756/> .
+        owl:sameAs  <https://sws.geonames.org/3013756/> ;
+        rdfs:label  "Haute-Normandie" .
 
 <https://id.insee.fr/geo/region/24>
         owl:sameAs  <http://www.wikidata.org/entity/Q13947> ;
-        owl:sameAs  <https://sws.geonames.org/3027939/> .
+        owl:sameAs  <https://sws.geonames.org/3027939/> ;
+        rdfs:label  "Centre-Val de Loire" .
 
 <https://id.insee.fr/geo/region/25>
         owl:sameAs  <http://www.wikidata.org/entity/Q16954> ;
-        owl:sameAs  <https://sws.geonames.org/3034693/> .
+        owl:sameAs  <https://sws.geonames.org/3034693/> ;
+        rdfs:label  "Basse-Normandie" .
 
 <https://id.insee.fr/geo/region/26>
         owl:sameAs  <http://www.wikidata.org/entity/Q1173> ;
-        owl:sameAs  <https://sws.geonames.org/3030967/> .
+        owl:sameAs  <https://sws.geonames.org/3030967/> ;
+        rdfs:label  "Bourgogne" .
 
 <https://id.insee.fr/geo/region/27>
         owl:sameAs  <http://www.wikidata.org/entity/Q18578267> ;
-        owl:sameAs  <https://sws.geonames.org/11071619/> .
+        owl:sameAs  <https://sws.geonames.org/11071619/> ;
+        rdfs:label  "Bourgogne-Franche-Comté" .
 
 <https://id.insee.fr/geo/region/28>
         owl:sameAs  <http://www.wikidata.org/entity/Q18677875> ;
-        owl:sameAs  <https://sws.geonames.org/11071621/> .
+        owl:sameAs  <https://sws.geonames.org/11071621/> ;
+        rdfs:label  "Normandie" .
 
 <https://id.insee.fr/geo/region/31>
         owl:sameAs  <http://www.wikidata.org/entity/Q16987> ;
-        owl:sameAs  <https://sws.geonames.org/2990119/> .
+        owl:sameAs  <https://sws.geonames.org/2990119/> ;
+        rdfs:label  "Nord-Pas-de-Calais" .
 
 <https://id.insee.fr/geo/region/32>
         owl:sameAs  <http://www.wikidata.org/entity/Q18677767> ;
-        owl:sameAs  <https://sws.geonames.org/11071624/> .
+        owl:sameAs  <https://sws.geonames.org/11071624/> ;
+        rdfs:label  "Hauts-de-France" .
 
 <https://id.insee.fr/geo/region/41>
-        owl:sameAs  <http://www.wikidata.org/entity/Q22248793> .
+        owl:sameAs  <http://www.wikidata.org/entity/Q22248793> ;
+        rdfs:label  "Lorraine" .
 
 <https://id.insee.fr/geo/region/42>
-        owl:sameAs  <http://www.wikidata.org/entity/Q22010895> .
+        owl:sameAs  <http://www.wikidata.org/entity/Q22010895> ;
+        rdfs:label  "région Alsace" .
 
 <https://id.insee.fr/geo/region/43>
-        owl:sameAs  <http://www.wikidata.org/entity/Q60846019> .
+        owl:sameAs  <http://www.wikidata.org/entity/Q60846019> ;
+        rdfs:label  "Franche-Comté" .
 
 <https://id.insee.fr/geo/region/44>
         owl:sameAs  <http://www.wikidata.org/entity/Q18677983> ;
-        owl:sameAs  <https://sws.geonames.org/11071622/> .
+        owl:sameAs  <https://sws.geonames.org/11071622/> ;
+        rdfs:label  "Grand Est" .
 
 <https://id.insee.fr/geo/region/52>
         owl:sameAs  <http://www.wikidata.org/entity/Q16994> ;
-        owl:sameAs  <https://sws.geonames.org/2988289/> .
+        owl:sameAs  <https://sws.geonames.org/2988289/> ;
+        rdfs:label  "Pays de la Loire" .
 
 <https://id.insee.fr/geo/region/53>
         owl:sameAs  <http://www.wikidata.org/entity/Q12130> ;
-        owl:sameAs  <https://sws.geonames.org/3030293/> .
+        owl:sameAs  <https://sws.geonames.org/3030293/> ;
+        rdfs:label  "Bretagne" .
 
 <https://id.insee.fr/geo/region/54>
         owl:sameAs  <http://www.wikidata.org/entity/Q17009> ;
-        owl:sameAs  <https://sws.geonames.org/2986492/> .
+        owl:sameAs  <https://sws.geonames.org/2986492/> ;
+        rdfs:label  "Poitou-Charentes" .
 
 <https://id.insee.fr/geo/region/72>
         owl:sameAs  <http://www.wikidata.org/entity/Q1179> ;
-        owl:sameAs  <https://sws.geonames.org/3037350/> .
+        owl:sameAs  <https://sws.geonames.org/3037350/> ;
+        rdfs:label  "Aquitaine" .
 
 <https://id.insee.fr/geo/region/73>
         owl:sameAs  <http://www.wikidata.org/entity/Q16393> ;
-        owl:sameAs  <https://sws.geonames.org/2993955/> .
+        owl:sameAs  <https://sws.geonames.org/2993955/> ;
+        rdfs:label  "Midi-Pyrénées" .
 
 <https://id.insee.fr/geo/region/74>
         owl:sameAs  <http://www.wikidata.org/entity/Q1190> ;
-        owl:sameAs  <https://sws.geonames.org/2998268/> .
+        owl:sameAs  <https://sws.geonames.org/2998268/> ;
+        rdfs:label  "Limousin" .
 
 <https://id.insee.fr/geo/region/75>
         owl:sameAs  <http://www.wikidata.org/entity/Q18678082> ;
-        owl:sameAs  <https://sws.geonames.org/11071620/> .
+        owl:sameAs  <https://sws.geonames.org/11071620/> ;
+        rdfs:label  "Nouvelle-Aquitaine" .
 
 <https://id.insee.fr/geo/region/76>
         owl:sameAs  <http://www.wikidata.org/entity/Q18678265> ;
-        owl:sameAs  <https://sws.geonames.org/11071623/> .
+        owl:sameAs  <https://sws.geonames.org/11071623/> ;
+        rdfs:label  "Occitanie" .
 
 <https://id.insee.fr/geo/region/82>
         owl:sameAs  <http://www.wikidata.org/entity/Q463> ;
-        owl:sameAs  <https://sws.geonames.org/2983751/> .
+        owl:sameAs  <https://sws.geonames.org/2983751/> ;
+        rdfs:label  "Rhône-Alpes" .
 
 <https://id.insee.fr/geo/region/83>
         owl:sameAs  <http://www.wikidata.org/entity/Q1152> ;
+        rdfs:label  "Auvergne" ;
         owl:sameAs  <http://www.wikidata.org/entity/Q24082791> ;
-        owl:sameAs  <https://sws.geonames.org/3035876/> .
+        owl:sameAs  <https://sws.geonames.org/3035876/> ;
+        rdfs:label  "Auvergne" .
 
 <https://id.insee.fr/geo/region/84>
         owl:sameAs  <http://www.wikidata.org/entity/Q18338206> ;
-        owl:sameAs  <https://sws.geonames.org/11071625/> .
+        owl:sameAs  <https://sws.geonames.org/11071625/> ;
+        rdfs:label  "Auvergne-Rhône-Alpes" .
 
 <https://id.insee.fr/geo/region/91>
         owl:sameAs  <http://www.wikidata.org/entity/Q17005> ;
-        owl:sameAs  <https://sws.geonames.org/3007670/> .
+        owl:sameAs  <https://sws.geonames.org/3007670/> ;
+        rdfs:label  "Languedoc-Roussillon" .
 
 <https://id.insee.fr/geo/region/92>
-        owl:sameAs  <http://www.wikidata.org/entity/Q124954445> .
+        owl:sameAs  <http://www.wikidata.org/entity/Q124954445> ;
+        rdfs:label  "Provence-Côte d'Azur-Corse" .
 
 <https://id.insee.fr/geo/region/93>
         owl:sameAs  <http://www.wikidata.org/entity/Q15104> ;
-        owl:sameAs  <https://sws.geonames.org/2985244/> .
+        owl:sameAs  <https://sws.geonames.org/2985244/> ;
+        rdfs:label  "Provence-Alpes-Côte d'Azur" .
 
 <https://id.insee.fr/geo/region/94>
-        owl:sameAs  <http://www.wikidata.org/entity/Q14112> .
+        owl:sameAs  <http://www.wikidata.org/entity/Q14112> ;
+        rdfs:label  "Corse" .
