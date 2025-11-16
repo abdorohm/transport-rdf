@@ -1,0 +1,36 @@
+# Requête fédérée utilisant communes + églises (localement) et utilisant service pour récupérer le diocèse 
+# arq --data=rdf/communes.ttl --data=rdf/eglises.ttl --data=rdf/link-eglises.ttl --query=query/gares.sparql
+
+PREFIX schema: <http://schema.org/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?nom_eglise ?nomCommune ?nom_diocese {
+    # Églises
+    ?merimeeEglise a schema:Church ;
+        rdfs:label ?nom_eglise ;
+        schema:locatedIn ?inseeCommune .
+
+    # Communes 
+    ?inseeCommune a schema:City ;
+        schema:name ?nomCommune .
+
+    # Uniquement les communes du 92
+    FILTER(STRSTARTS(STR(?inseeCommune), "https://id.insee.fr/geo/commune/92"))
+
+    # Via link-eglises, chercher sur wikidata le diocèse
+    OPTIONAL {
+    ?merimeeEglise owl:sameAs ?wikidataEglise .
+    
+        SERVICE <https://query.wikidata.org/sparql> {
+        ?wikidataEglise wdt:P708 ?diocese .
+        ?diocese rdfs:label ?nom_diocese .
+
+        # Uniquement les diocèses en français
+        FILTER(LANG(?nom_diocese) = "fr")
+        }
+
+    }
+        
+}

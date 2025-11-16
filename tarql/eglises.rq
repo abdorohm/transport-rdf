@@ -13,8 +13,7 @@ CONSTRUCT {
     geo:lat ?lat ;
     geo:long ?long ;
     schema:address ?adresse ;
-    schema:addressLocality ?commune ;
-    schema:addressRegion ?region ;
+    schema:locatedIn ?commune_uri ;
     dct:spatial ?inseeCode ;
     dct:created ?datation ;
     dct:temporal ?siecle_principal ;
