@@ -6,13 +6,14 @@ PREFIX schema: <http://schema.org/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 
-SELECT ?commune ?nom ?maire ?gare WHERE {
+SELECT ?commune ?nom ?maire ?nom_gare WHERE {
   ?commune a schema:City ;
            schema:name ?nom ;
            owl:sameAs ?wikidata .
 
     ?gare a schema:Gare ;
-        schema:locatedIn ?commune .
+        schema:locatedIn ?commune ;
+        schema:name ?nom_gare.
   
   # Département 92 = Hauts de Seine
   FILTER(STRSTARTS(STR(?commune), "https://id.insee.fr/geo/commune/92"))
