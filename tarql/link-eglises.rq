@@ -1,0 +1,12 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?merimee_id owl:sameAs ?wikidata_uri ;
+               owl:sameAs ?clochers_de_france_id .
+}
+WHERE {
+  BIND(URI(CONCAT("http://data.culture.fr/thesaurus/resource/ark:/67717/", ?merimee)) AS ?merimee_id)
+  BIND(URI(?wikidata) AS ?wikidata_uri)
+  BIND(URI(CONCAT("https://www.clochers.org/Fichiers_HTML/Accueil/Accueil_clochers/", ?cdf, "/")) AS ?clochers_de_france_id)
+}

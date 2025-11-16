@@ -1,0 +1,141 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://id.insee.fr/geo/region/01>
+        owl:sameAs  <http://www.wikidata.org/entity/Q17012> ;
+        owl:sameAs  <https://sws.geonames.org/3579143/> .
+
+<https://id.insee.fr/geo/region/02>
+        owl:sameAs  <http://www.wikidata.org/entity/Q17054> ;
+        owl:sameAs  <https://sws.geonames.org/3570311/> .
+
+<https://id.insee.fr/geo/region/03>
+        owl:sameAs  <http://www.wikidata.org/entity/Q3769> ;
+        owl:sameAs  <https://sws.geonames.org/3381670/> ;
+        owl:sameAs  <http://www.wikidata.org/entity/Q3769> ;
+        owl:sameAs  <https://sws.geonames.org/6690606/> .
+
+<https://id.insee.fr/geo/region/04>
+        owl:sameAs  <http://www.wikidata.org/entity/Q17070> ;
+        owl:sameAs  <https://sws.geonames.org/935317/> .
+
+<https://id.insee.fr/geo/region/06>
+        owl:sameAs  <http://www.wikidata.org/entity/Q17063> ;
+        owl:sameAs  <https://sws.geonames.org/1024031/> .
+
+<https://id.insee.fr/geo/region/11>
+        owl:sameAs  <http://www.wikidata.org/entity/Q13917> ;
+        owl:sameAs  <https://sws.geonames.org/3012874/> .
+
+<https://id.insee.fr/geo/region/21>
+        owl:sameAs  <http://www.wikidata.org/entity/Q14103> ;
+        owl:sameAs  <https://sws.geonames.org/3027257/> .
+
+<https://id.insee.fr/geo/region/22>
+        owl:sameAs  <http://www.wikidata.org/entity/Q13950> ;
+        owl:sameAs  <https://sws.geonames.org/2987375/> .
+
+<https://id.insee.fr/geo/region/23>
+        owl:sameAs  <http://www.wikidata.org/entity/Q16961> ;
+        owl:sameAs  <https://sws.geonames.org/3013756/> .
+
+<https://id.insee.fr/geo/region/24>
+        owl:sameAs  <http://www.wikidata.org/entity/Q13947> ;
+        owl:sameAs  <https://sws.geonames.org/3027939/> .
+
+<https://id.insee.fr/geo/region/25>
+        owl:sameAs  <http://www.wikidata.org/entity/Q16954> ;
+        owl:sameAs  <https://sws.geonames.org/3034693/> .
+
+<https://id.insee.fr/geo/region/26>
+        owl:sameAs  <http://www.wikidata.org/entity/Q1173> ;
+        owl:sameAs  <https://sws.geonames.org/3030967/> .
+
+<https://id.insee.fr/geo/region/27>
+        owl:sameAs  <http://www.wikidata.org/entity/Q18578267> ;
+        owl:sameAs  <https://sws.geonames.org/11071619/> .
+
+<https://id.insee.fr/geo/region/28>
+        owl:sameAs  <http://www.wikidata.org/entity/Q18677875> ;
+        owl:sameAs  <https://sws.geonames.org/11071621/> .
+
+<https://id.insee.fr/geo/region/31>
+        owl:sameAs  <http://www.wikidata.org/entity/Q16987> ;
+        owl:sameAs  <https://sws.geonames.org/2990119/> .
+
+<https://id.insee.fr/geo/region/32>
+        owl:sameAs  <http://www.wikidata.org/entity/Q18677767> ;
+        owl:sameAs  <https://sws.geonames.org/11071624/> .
+
+<https://id.insee.fr/geo/region/41>
+        owl:sameAs  <http://www.wikidata.org/entity/Q22248793> .
+
+<https://id.insee.fr/geo/region/42>
+        owl:sameAs  <http://www.wikidata.org/entity/Q22010895> .
+
+<https://id.insee.fr/geo/region/43>
+        owl:sameAs  <http://www.wikidata.org/entity/Q60846019> .
+
+<https://id.insee.fr/geo/region/44>
+        owl:sameAs  <http://www.wikidata.org/entity/Q18677983> ;
+        owl:sameAs  <https://sws.geonames.org/11071622/> .
+
+<https://id.insee.fr/geo/region/52>
+        owl:sameAs  <http://www.wikidata.org/entity/Q16994> ;
+        owl:sameAs  <https://sws.geonames.org/2988289/> .
+
+<https://id.insee.fr/geo/region/53>
+        owl:sameAs  <http://www.wikidata.org/entity/Q12130> ;
+        owl:sameAs  <https://sws.geonames.org/3030293/> .
+
+<https://id.insee.fr/geo/region/54>
+        owl:sameAs  <http://www.wikidata.org/entity/Q17009> ;
+        owl:sameAs  <https://sws.geonames.org/2986492/> .
+
+<https://id.insee.fr/geo/region/72>
+        owl:sameAs  <http://www.wikidata.org/entity/Q1179> ;
+        owl:sameAs  <https://sws.geonames.org/3037350/> .
+
+<https://id.insee.fr/geo/region/73>
+        owl:sameAs  <http://www.wikidata.org/entity/Q16393> ;
+        owl:sameAs  <https://sws.geonames.org/2993955/> .
+
+<https://id.insee.fr/geo/region/74>
+        owl:sameAs  <http://www.wikidata.org/entity/Q1190> ;
+        owl:sameAs  <https://sws.geonames.org/2998268/> .
+
+<https://id.insee.fr/geo/region/75>
+        owl:sameAs  <http://www.wikidata.org/entity/Q18678082> ;
+        owl:sameAs  <https://sws.geonames.org/11071620/> .
+
+<https://id.insee.fr/geo/region/76>
+        owl:sameAs  <http://www.wikidata.org/entity/Q18678265> ;
+        owl:sameAs  <https://sws.geonames.org/11071623/> .
+
+<https://id.insee.fr/geo/region/82>
+        owl:sameAs  <http://www.wikidata.org/entity/Q463> ;
+        owl:sameAs  <https://sws.geonames.org/2983751/> .
+
+<https://id.insee.fr/geo/region/83>
+        owl:sameAs  <http://www.wikidata.org/entity/Q1152> ;
+        owl:sameAs  <http://www.wikidata.org/entity/Q24082791> ;
+        owl:sameAs  <https://sws.geonames.org/3035876/> .
+
+<https://id.insee.fr/geo/region/84>
+        owl:sameAs  <http://www.wikidata.org/entity/Q18338206> ;
+        owl:sameAs  <https://sws.geonames.org/11071625/> .
+
+<https://id.insee.fr/geo/region/91>
+        owl:sameAs  <http://www.wikidata.org/entity/Q17005> ;
+        owl:sameAs  <https://sws.geonames.org/3007670/> .
+
+<https://id.insee.fr/geo/region/92>
+        owl:sameAs  <http://www.wikidata.org/entity/Q124954445> .
+
+<https://id.insee.fr/geo/region/93>
+        owl:sameAs  <http://www.wikidata.org/entity/Q15104> ;
+        owl:sameAs  <https://sws.geonames.org/2985244/> .
+
+<https://id.insee.fr/geo/region/94>
+        owl:sameAs  <http://www.wikidata.org/entity/Q14112> .
