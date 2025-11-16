@@ -40,11 +40,11 @@ Start-Process -FilePath tarql -ArgumentList '--encoding','UTF-8','tarql/communes
 ```
 
 ```bash
-Start-Process -FilePath tarql -ArgumentList '--delimiter','";"','--encoding','UTF-8','tarql/gares.rq','data/gares-de-voyageurs.csv' -NoNewWindow -RedirectStandardOutput gares.ttl -Wait
+Start-Process -FilePath tarql -ArgumentList '--delimiter','";"','--encoding','UTF-8','tarql/gares.rq','data/gares-de-voyageurs.csv' -NoNewWindow -RedirectStandardOutput rdf/gares.ttl -Wait
 ```
 
 ```bash
-Start-Process -FilePath tarql -ArgumentList '--delimiter','";"','--encoding','UTF-8','tarql/eglises.rq','data/eglises-de-france.csv' -NoNewWindow -RedirectStandardOutput eglises.ttl -Wait
+Start-Process -FilePath tarql -ArgumentList '--delimiter','";"','--encoding','UTF-8','tarql/eglises.rq','data/eglises-de-france.csv' -NoNewWindow -RedirectStandardOutput rdf/eglises.ttl -Wait
 ```
 
 Ensuite pour chercher les liens entre Insee, UIC vers Wikidata par exemple:
