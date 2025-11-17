@@ -1,9 +1,18 @@
-# arq --data=rdf/communes.ttl --data=rdf/gares.ttl --data=rdf/link-regions.ttl --query=query/nb_gares_regions.sparql
+# Le nombre de gares par région
+# arq --data=rdf/link-regions.ttl --data=rdf/communes.ttl --data=rdf/gares.ttl --query=query/nb_gares_regions.sparql
 PREFIX schema: <http://schema.org/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?region ?nom_region
+SELECT ?region ?nom_region (COUNT (?gare) AS ?nb_gares)
 WHERE {
     ?region a schema:Region ;
         rdfs:label ?nom_region .
+
+    ?gare a schema:Gare ;
+        schema:locatedIn ?commune .
+
+    ?commune a schema:City ;
+        schema:containedIn ?region .
 }
+GROUP BY ?region ?nom_region
+ORDER BY DESC(?nb_gares)

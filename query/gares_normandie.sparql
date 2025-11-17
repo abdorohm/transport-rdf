@@ -1,0 +1,8 @@
+# Toutes les gares de Normandie
+# arq --data=rdf/link-regions.ttl --data=rdf/communes.ttl --data=rdf/gares.ttl --query=query/gares_regions.sparql
+PREFIX schema: <http://schema.org/>
+
+SELECT ?gare
+WHERE {
+  <https://id.insee.fr/geo/region/28> ^schema:containedIn+ / ^schema:locatedIn ?gare .
+}

@@ -1,12 +1,16 @@
 # Les communes de l'Ardèche qui ont (ou pas) une gare
-# arq --data=rdf/communes.ttl --data=rdf/gares.ttl --query=query/gares_ardeche.sparql
+# arq --data=rdf/communes.ttl --data=rdf/link-departements.ttl --data=rdf/gares.ttl --query=query/gares_ardeche.sparql
 
 PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?commune ?nom ?nom_gare WHERE {
   ?commune a schema:City ;
            schema:name ?nom ;
-           schema:containedIn <https://id.insee.fr/geo/departement/07> .
+           schema:containedIn ?ardeche .
+
+  ?ardeche a schema:Departement ;
+    rdfs:label "Ardèche" . 
   
   OPTIONAL {
       ?gare schema:locatedIn ?commune ;

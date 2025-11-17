@@ -4,17 +4,19 @@ PREFIX schema: <http://schema.org/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?commune ?nom_commune ?nom_gare
+FROM <../rdf/communes.ttl>
+FROM NAMED <../rdf/gares.ttl>
 WHERE {
-  GRAPH <https://id.insee.fr/geo/commune> {
+  GRAPH <../rdf/communes.ttl> {
     ?commune a schema:City ;
         schema:name ?nom_commune ;
         schema:containedIn <https://id.insee.fr/geo/departement/07> .
   }
   
-  GRAPH <https://data.transport.data.gouv.fr/uic> {
-    ?gare a schema:TrainStation ;
-          schema:containedInPlace ?commune ;
-          rdfs:label ?nom_gare .
+  GRAPH <../rdf/gares.ttl> {
+    ?gare a schema:Gare ;
+          schema:locatedIn ?commune ;
+          schema:name ?nom_gare .
   }
 }
 ORDER BY ?nom_commune
