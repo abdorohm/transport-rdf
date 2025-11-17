@@ -1,8 +1,10 @@
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
 
 CONSTRUCT {
-  ?dep_uri owl:sameAs ?wikidata_uri ;
+  ?dep_uri a schema:Departement ;
+               owl:sameAs ?wikidata_uri ;
                owl:sameAs ?geonames_uri ;
                rdfs:label ?departementLabel .
 }

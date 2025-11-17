@@ -1,0 +1,9 @@
+# arq --data=rdf/communes.ttl --data=rdf/gares.ttl --data=rdf/link-regions.ttl --query=query/nb_gares_regions.sparql
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?region ?nom_region
+WHERE {
+    ?region a schema:Region ;
+        rdfs:label ?nom_region .
+}
