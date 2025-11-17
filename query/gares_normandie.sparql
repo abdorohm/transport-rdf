@@ -1,5 +1,5 @@
 # Toutes les gares de Normandie
-# arq --data=rdf/link-regions.ttl --data=rdf/communes.ttl --data=rdf/gares.ttl --query=query/gares_regions.sparql
+# arq --data=rdf/link-regions.ttl --data=rdf/communes.ttl --data=rdf/gares.ttl --query=query/gares_normandie.sparql
 PREFIX schema: <http://schema.org/>
 
 SELECT ?gare
