@@ -1,0 +1,15 @@
+# arq --data=rdf/communes.ttl --data=rdf/link-departements.ttl --data=rdf/gares.ttl --query=query/communes_sans_gares.sparql
+PREFIX schema: <http://schema.org/>
+
+SELECT ?commune ?nom_commune
+WHERE {
+  # Toutes les communes du Val d'Oise (95)
+  ?commune a schema:City ;
+           schema:name ?nom_commune ;
+           schema:containedIn <https://id.insee.fr/geo/departement/95> .
+    MINUS {
+        # Qui n'ont pas de gare
+        ?gare schema:locatedIn ?commune .
+    }
+}
+ORDER BY ?nom_commune
