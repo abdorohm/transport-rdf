@@ -1,0 +1,20 @@
+# Le nombre de d'église par communes ayant plus de 10000 habitants
+# arq --data=rdf/link-regions.ttl --data=rdf/communes.ttl --data=rdf/eglises.ttl --query=query/nb_eglises_regions.sparql
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?region ?nom_region ?population (COUNT (?eglise) AS ?nb_eglises)
+WHERE {
+    ?region a schema:Region ;
+        rdfs:label ?nom_region .
+
+    ?eglise a schema:Church ;
+        schema:locatedIn ?commune .
+
+    ?commune a schema:City ;
+        schema:containedIn ?region ;
+        schema:population ?population .
+}
+GROUP BY ?region ?nom_region ?population
+HAVING (?population > 10000)
+ORDER BY DESC(?nb_eglises)
