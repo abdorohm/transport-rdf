@@ -1,0 +1,14 @@
+# Les eglises du 15e siècle
+# arq --data=rdf/eglises.ttl --query=query/eglises_15siecle.sparql
+
+PREFIX schema: <http://schema.org/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?eglise ?label WHERE {
+    ?eglise a schema:Church ;
+        dct:temporal ?periode ;
+        rdfs:label ?label .
+    FILTER(CONTAINS(LCASE(STR(?periode)), "15e siècle"))
+}
+ORDER BY ?label
