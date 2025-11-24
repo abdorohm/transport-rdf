@@ -1,0 +1,26 @@
+# Nombre eglise et gare du 95
+# arq --namedgraph=rdf/communes.ttl --namedgraph=rdf/gares.ttl --namedgraph=rdf/eglises.ttl --query=query/a.sparql
+PREFIX schema: <http://schema.org/>
+
+SELECT ?commune ?nomCommune (COUNT(DISTINCT ?gare) AS ?nbGares) (COUNT(DISTINCT ?eglise) AS ?nbEglises) 
+WHERE {
+    GRAPH <../rdf/communes.ttl> {
+        ?commune a schema:City ;
+            schema:name ?nomCommune ;
+            schema:containedIn <https://id.insee.fr/geo/departement/95> .
+    }
+    OPTIONAL {
+        GRAPH <../rdf/gares.ttl> {
+            ?gare a schema:Gare ;
+                schema:locatedIn ?commune .
+        }
+  }
+    OPTIONAL {
+        GRAPH <../rdf/eglises.ttl> {
+        ?eglise a schema:Church ;
+            schema:locatedIn ?commune .
+        }
+    }
+}
+GROUP BY ?commune ?nomCommune
+ORDER BY DESC(?nbGares)

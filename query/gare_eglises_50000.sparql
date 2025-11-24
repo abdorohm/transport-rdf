@@ -1,0 +1,28 @@
+# Les communes qui ont (ou pas) une gare et eglise avec au moins 50000 habitants
+# arq --data=rdf/communes.ttl --data=rdf/eglises.ttl --data=rdf/gares.ttl --query=query/gare_eglises_50000.sparql
+
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?commune ?nomCommune ?population ?nomGare ?nomEglise
+WHERE {
+	?commune a schema:City ;
+		schema:name ?nomCommune ;
+		schema:population ?population .
+
+	FILTER(?population > 50000)
+
+	OPTIONAL {
+		?gare a schema:Gare ;
+			schema:locatedIn ?commune ;
+			schema:name ?nomGare . 
+	}
+
+	OPTIONAL {
+		?eglise a schema:Church ;
+			schema:locatedIn ?commune ;
+			rdfs:label ?nomEglise .
+	}
+
+}
+ORDER BY(?nom_commune)

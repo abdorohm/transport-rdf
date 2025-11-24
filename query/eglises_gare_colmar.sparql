@@ -1,0 +1,11 @@
+# Toutes les églises dans la meme gare de Colmar
+# arq  --data=rdf/communes.ttl --data=rdf/gares.ttl --data=rdf/eglises.ttl  --query=query/eglises_gare_colmar.sparql
+
+PREFIX schema: <http://schema.org/>
+
+SELECT ?eglise
+WHERE {
+    <https://data.transport.data.gouv.fr/uic/87182014> schema:locatedIn / schema:containedIn ?departement .
+    ?eglise a schema:Church ;
+        schema:locatedIn / schema:containedIn ?departement .
+}
