@@ -1,0 +1,234 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix : <http://example.org/patrimoine-francais#> .
+
+# Classe générale pour les lieux
+
+:Location rdf:type rdfs:Class ;
+    rdfs:label "Lieu"@fr ;
+    rdfs:comment "Classe générale pour tout lieu géographique"@fr .
+
+# Classes pour les divisions et subdivisions administratives
+
+:AdministrativeDivision rdf:type rdfs:Class ;
+    rdfs:subClassOf :Location ;
+    rdfs:label "Division administrative"@fr ;
+    rdfs:comment "Entité administrative territoriale"@fr .
+
+:Region rdf:type rdfs:Class ;
+    rdfs:subClassOf :AdministrativeDivision ;
+    rdfs:label "Région"@fr ;
+    rdfs:comment "Région administrative française"@fr .
+
+:Departement rdf:type rdfs:Class ;
+    rdfs:subClassOf :AdministrativeDivision ;
+    rdfs:label "Département"@fr ;
+    rdfs:comment "Département français"@fr .
+
+:Commune rdf:type rdfs:Class ;
+    rdfs:subClassOf :AdministrativeDivision ;
+    rdfs:label "Commune"@fr ;
+    rdfs:comment "Commune française"@fr .
+
+# Dans schema, on utilise City
+
+schema:City rdfs:subClassOf :Commune .
+
+# Classes pour les bâtiments en général
+
+:Building rdf:type rdfs:Class ;
+    rdfs:subClassOf :Location ;
+    rdfs:label "Bâtiment"@fr ;
+    rdfs:comment "Structure construite"@fr .
+
+## Classes pour les églises 
+
+:ReligiousBuilding rdf:type rdfs:Class ;
+    rdfs:subClassOf :Building ;
+    rdfs:label "Édifice religieux"@fr ;
+    rdfs:comment "Bâtiment à vocation religieuse"@fr .
+
+:Church rdf:type rdfs:Class ;
+    rdfs:subClassOf :ReligiousBuilding ;
+    rdfs:label "Église"@fr ;
+    rdfs:comment "Édifice religieux chrétien"@fr .
+
+schema:Church rdfs:subClassOf :Church .
+
+## Classes pour les gares
+
+:TransportInfrastructure rdf:type rdfs:Class ;
+    rdfs:subClassOf :Building ;
+    rdfs:label "Infrastructure de transport"@fr ;
+    rdfs:comment "Installations liées aux transports"@fr .
+
+:TrainStation rdf:type rdfs:Class ;
+    rdfs:subClassOf :TransportInfrastructure ;
+    rdfs:label "Gare ferroviaire"@fr ;
+    rdfs:comment "Station de train"@fr .
+
+schema:TrainStation rdfs:subClassOf :TrainStation .
+
+# Hiérarchie des propriétés
+
+# Propriété de localisation : une localisation dans un territoire administratif
+:locatedIn rdf:type rdf:Property ;
+    rdfs:label "situé dans"@fr ;
+    rdfs:comment "Indique qu'une entité est située dans un territoire administratif"@fr ;
+    rdfs:domain :Location ;
+    rdfs:range :AdministrativeDivision .
+
+# Propriété de confinement : une subdivision administrative dans une division administrative
+:containedIn rdf:type rdf:Property ;
+    rdfs:subPropertyOf :locatedIn ;
+    rdfs:label "contenu dans"@fr ;
+    rdfs:comment "Relation de confinement administratif"@fr ;
+    rdfs:domain :AdministrativeDivision ;
+    rdfs:range :AdministrativeDivision .
+
+schema:containedIn rdfs:subPropertyOf :containedIn .
+schema:locatedIn rdfs:subPropertyOf :locatedIn .
+
+# Propriétés de localisations spécifiques : dans une région, département, etc
+
+:inRegion rdf:type rdf:Property ;
+    rdfs:subPropertyOf :containedIn ;
+    rdfs:label "dans la région"@fr ;
+    rdfs:domain :Location ;
+    rdfs:range :Region .
+
+:inDepartement rdf:type rdf:Property ;
+    rdfs:subPropertyOf :containedIn ;
+    rdfs:label "dans le département"@fr ;
+    rdfs:domain :Location ;
+    rdfs:range :Departement .
+
+:inCommune rdf:type rdf:Property ;
+    rdfs:subPropertyOf :containedIn ;
+    rdfs:label "dans la commune"@fr ;
+    rdfs:domain :Building ;
+    rdfs:range :Commune .
+
+# Propriétés géographiques
+
+:hasCoordinates rdf:type rdf:Property ;
+    rdfs:label "a des coordonnées"@fr ;
+    rdfs:comment "Propriété générique pour les coordonnées géographiques"@fr ;
+    rdfs:domain :Location .
+
+geo:lat rdfs:subPropertyOf :hasCoordinates ;
+    rdfs:domain :Location ;
+    rdfs:range xsd:decimal .
+
+geo:long rdfs:subPropertyOf :hasCoordinates ;
+    rdfs:domain :Location ;
+    rdfs:range xsd:decimal .
+
+# Propriétés descriptives
+
+## Noms et identifiants
+:hasName rdf:type rdf:Property ;
+    rdfs:label "a pour nom"@fr ;
+    rdfs:domain rdfs:Resource ;
+    rdfs:range xsd:string .
+
+schema:name rdfs:subPropertyOf :hasName .
+rdfs:label rdfs:subPropertyOf :hasName .
+
+:hasIdentifier rdf:type rdf:Property ;
+    rdfs:label "a pour identifiant"@fr ;
+    rdfs:domain rdfs:Resource ;
+    rdfs:range xsd:string .
+
+schema:identifier rdfs:subPropertyOf :hasIdentifier .
+dct:identifier rdfs:subPropertyOf :hasIdentifier .
+
+## Propriétés démographiques
+
+:hasPopulation rdf:type rdf:Property ;
+    rdfs:label "a pour population"@fr ;
+    rdfs:domain :Commune ;
+    rdfs:range xsd:integer .
+
+schema:population rdfs:subPropertyOf :hasPopulation .
+
+:hasDensity rdf:type rdf:Property ;
+    rdfs:label "a pour densité"@fr ;
+    rdfs:domain :Commune ;
+    rdfs:range xsd:decimal .
+
+schema:density rdfs:subPropertyOf :hasDensity .
+
+## Propriétés physiques
+:hasArea rdf:type rdf:Property ;
+    rdfs:label "a pour superficie"@fr ;
+    rdfs:domain :Location ;
+    rdfs:range xsd:decimal .
+
+schema:area rdfs:subPropertyOf :hasArea .
+
+:hasElevation rdf:type rdf:Property ;
+    rdfs:label "a pour altitude"@fr ;
+    rdfs:domain :Location ;
+    rdfs:range xsd:decimal .
+
+schema:elevation rdfs:subPropertyOf :hasElevation .
+
+# Propriétés historiques et culturelles
+
+:hasTemporalInfo rdf:type rdf:Property ;
+    rdfs:label "information temporelle"@fr ;
+    rdfs:domain rdfs:Resource .
+
+dct:created rdfs:subPropertyOf :hasTemporalInfo .
+dct:temporal rdfs:subPropertyOf :hasTemporalInfo .
+dct:modified rdfs:subPropertyOf :hasTemporalInfo .
+
+:hasDescription rdf:type rdf:Property ;
+    rdfs:label "a pour description"@fr ;
+    rdfs:domain rdfs:Resource ;
+    rdfs:range xsd:string .
+
+schema:description rdfs:subPropertyOf :hasDescription .
+
+# Propriétés d'identification relatives au transport
+
+:hasTransportCode rdf:type rdf:Property ;
+    rdfs:label "code de transport"@fr ;
+    rdfs:domain :TransportInfrastructure ;
+    rdfs:range xsd:string .
+
+schema:codeUIC rdfs:subPropertyOf :hasTransportCode ;
+    rdfs:label "code UIC"@fr ;
+    rdfs:domain :TrainStation ;
+    rdfs:range xsd:string .
+
+schema:codeTrigramme rdfs:subPropertyOf :hasTransportCode ;
+    rdfs:label "code trigramme"@fr ;
+    rdfs:domain :TrainStation ;
+    rdfs:range xsd:string .
+
+# Propriétés pour les bâtiments religieux
+
+:hasReligiousInfo rdf:type rdf:Property ;
+    rdfs:label "information religieuse"@fr ;
+    rdfs:domain :ReligiousBuilding .
+
+schema:alternateName rdfs:subPropertyOf :hasReligiousInfo ;
+    rdfs:label "vocable"@fr .
+
+dct:type rdfs:subPropertyOf :hasReligiousInfo ;
+    rdfs:label "dénomination"@fr .
+
+# Propriétés de référence externe
+
+:hasExternalReference rdf:type rdf:Property ;
+    rdfs:label "référence externe"@fr ;
+    rdfs:domain rdfs:Resource .
+
+schema:sameAs rdfs:subPropertyOf :hasExternalReference .
+rdfs:seeAlso rdfs:subPropertyOf :hasExternalReference .

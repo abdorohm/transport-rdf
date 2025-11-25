@@ -4,8 +4,6 @@ PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-# `[nom, code_UIC, code_commune, position_geographie, trigramme]`
-
 CONSTRUCT {
     ?gare a schema:Gare ;
         schema:name ?nom ;
