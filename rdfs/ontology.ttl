@@ -75,14 +75,16 @@ schema:TrainStation rdfs:subClassOf :TrainStation .
 
 # Hiérarchie des propriétés
 
-# Propriété de localisation : une localisation dans un territoire administratif
+## Propriété de localisation : une localisation dans un territoire administratif
+
 :locatedIn rdf:type rdf:Property ;
     rdfs:label "situé dans"@fr ;
     rdfs:comment "Indique qu'une entité est située dans un territoire administratif"@fr ;
     rdfs:domain :Location ;
     rdfs:range :AdministrativeDivision .
 
-# Propriété de confinement : une subdivision administrative dans une division administrative
+## Propriété de confinement : une subdivision administrative dans une division administrative
+
 :containedIn rdf:type rdf:Property ;
     rdfs:subPropertyOf :locatedIn ;
     rdfs:label "contenu dans"@fr ;
@@ -93,7 +95,7 @@ schema:TrainStation rdfs:subClassOf :TrainStation .
 schema:containedIn rdfs:subPropertyOf :containedIn .
 schema:locatedIn rdfs:subPropertyOf :locatedIn .
 
-# Propriétés de localisations spécifiques : dans une région, département, etc
+## Propriétés de localisations spécifiques : dans une région, département, etc
 
 :inRegion rdf:type rdf:Property ;
     rdfs:subPropertyOf :containedIn ;
@@ -113,7 +115,7 @@ schema:locatedIn rdfs:subPropertyOf :locatedIn .
     rdfs:domain :Building ;
     rdfs:range :Commune .
 
-# Propriétés géographiques
+## Propriétés géographiques
 
 :hasCoordinates rdf:type rdf:Property ;
     rdfs:label "a des coordonnées"@fr ;
@@ -138,6 +140,7 @@ geo:long rdfs:subPropertyOf :hasCoordinates ;
 
 schema:name rdfs:subPropertyOf :hasName .
 rdfs:label rdfs:subPropertyOf :hasName .
+schema:name rdfs:subPropertyOf rdfs:label .
 
 :hasIdentifier rdf:type rdf:Property ;
     rdfs:label "a pour identifiant"@fr ;

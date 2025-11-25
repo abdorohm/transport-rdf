@@ -1,0 +1,15 @@
+# mvn exec:java "-Dexec.mainClass=fr.bdspe.Rdfssparql" "-Dexec.args=--data rdf/communes.ttl --schema rdfs/ontology.ttl --query query_infer/communes_infer.sparql --reasoner default --format TTL"
+
+PREFIX : <http://example.org/patrimoine-francais#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?entity ?nom (GROUP_CONCAT(DISTINCT ?type; separator=", ") AS ?types)
+WHERE {
+    ?entity rdf:type :Location ; # Cette fois ci on utilise Location, propre au schéma décrit
+            rdfs:label ?nom ; # Au lieu de schema:name on utilise rdfs:label
+            rdf:type ?type .
+}
+GROUP BY ?entity ?nom
+LIMIT 10
