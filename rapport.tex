@@ -1,0 +1,83 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{xurl}
+\geometry{margin=2.5cm}
+
+
+\title{Projet de Bases de Données Spécialisées - Rapport DM1}
+\author{ABDOROHMANG Mathaui Yves et BU Eric}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Ce projet s'inscrit dans le cadre du DM ``Knowledge graphs et raisonnement'' qui vise à démontrer les capacité du Web sémantiue pour intégrer et analyser des données.
+
+\section{Contexte et données sources}
+
+Les données onté été collectées depuis des sources officielles françaises via les APIs data.gouv.fr et data.culture.gouv.fr .
+
+\subsection{Communes françaises (INSEE 2025)}
+
+\begin{itemize}
+    \item \textbf{Source} : Répertoires des communes INSEE 2025
+    \item \textbf{Lien API} : \url{https://www.data.gouv.fr/api/1/datasets/r/f5df602b-3800-44d7-b2df-fa40a0350325}
+    \item \textbf{Contenu} : 36\,000 communes INSEE 2025 (\texttt{communes-france-2025.csv})
+\end{itemize}
+
+\subsection{Gares voyageurs (SNCF UIC)}
+
+\begin{itemize}
+    \item \textbf{Source} : Open Data SNCF
+    \item \textbf{Lien API} : \url{https://www.data.gouv.fr/api/1/datasets/r/d22ba593-90a4-4725-977c-095d1f654d28}
+    \item \textbf{Contenu} : 5\,000 gares voyageurs SNCF (\texttt{gares-de-voyageurs.csv})
+\end{itemize}
+
+\subsection{Eglises (Monuments historiques Mérimée)}
+
+\begin{itemize}
+    \item \textbf{Source} : Ministre de la culture
+    \item \textbf{Lien API} : \url{https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/liste-des-immeubles-proteges-au-titre-des-monuments-historiques/exports/csv}
+    \item \textbf{Contenu} : 42\,000 églises du catalogues Mérimée \\(\texttt{liste-des-immeubles-proteges-au-titre-des-monuments-historiques.csv})
+\end{itemize}
+Les jeux de données peuvent etre obtenu via les liens API ou avec curl -o suivit du nom du csv et du lien api qu'on peut retrouver ci dessus.
+Ces données, initialement en CSV, partagent des concepts communs (villes, batiments, localisations) permettent leur intégrations via RDF.
+
+\section{Transformation et prétraitement}
+
+Les fichciers CSV sont transformés en RDF via le notebook \texttt{preprocess.ipynb}.
+Cette étape produit :
+
+\begin{itemize}
+    \item \texttt{communes.ttl} : communes INSEE converties en instances de \texttt{City}
+    \item \texttt{eglises.ttl} : communes INSEE converties en instances de \texttt{Church}
+    \item \texttt{gares.ttl} : communes INSEE converties en instances de \texttt{Gare}
+    \item \texttt{link-*.ttl} : liens \texttt{owl:sameAs} et liens géographiques (régions, départements)
+\end{itemize}
+
+Ces fichiers RDF constituent la base de connaissances intégrée sur laquelle reposent l'ontologie RDFS et les requetes SPARQL du projet. Ils sont ensuite chargés dans le moteur Java dans la section suivante, qui applique le raisonnement RDFS et exéctue les requetes d'analyse.
+
+\section{Moteur Java SPARQL et raisonnement RDFS}
+
+Le programme \texttt{Rdfssparql.java} permet de charger les données RDF, d'appliquer un raisonneur RDFS et d'éxécuter des requetes SPARQL sur le modèle enrichi.
+
+Il prend en entrée :
+\begin{itemize}
+    \item un ou plusieurs fichiers de données RDF (\texttt{(--date communes.ttl ...)}),
+    \item un fichier de requete SPARQL (\texttt{-- query nb\_gares\_regions.sparql}),
+    \item un schéma RDFS (\texttt{--schema ontolody.ttl}),
+    \item une option de raisonnement (\texttt{-- reasoner full|default|simple|none}),
+    \item une option de format de sortie (\texttt{--format TURTLE})
+    \item et l'option \texttt{--newfacts} pour la requête uniquement sur les triplets dérivés.
+\end{itemize}
+
+
+\end{document}
