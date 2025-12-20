@@ -8,6 +8,7 @@
 \usepackage{hyperref}
 \usepackage{xurl}
 \geometry{margin=2.5cm}
+\usepackage{minted}
 
 
 \title{Projet de Bases de Données Spécialisées - Rapport DM1}
@@ -17,13 +18,17 @@
 \begin{document}
 \maketitle
 
+\tableofcontents
+
 \section{Introduction}
 
 Ce projet s'inscrit dans le cadre du DM ``Knowledge graphs et raisonnement'' qui vise à démontrer les capacité du Web sémantiue pour intégrer et analyser des données.
 
+On a ici décidé de construire un KG à partir de trois datasets principaux: les communes, gares et églises de France.
+
 \section{Contexte et données sources}
 
-Les données onté été collectées depuis des sources officielles françaises via les APIs data.gouv.fr et data.culture.gouv.fr .
+Les données ont été collectées depuis des sources officielles françaises via les APIs data.gouv.fr et data.culture.gouv.fr .
 
 \subsection{Communes françaises (INSEE 2025)}
 
@@ -46,26 +51,97 @@ Les données onté été collectées depuis des sources officielles françaises 
 \begin{itemize}
     \item \textbf{Source} : Ministre de la culture
     \item \textbf{Lien API} : \url{https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/liste-des-immeubles-proteges-au-titre-des-monuments-historiques/exports/csv}
-    \item \textbf{Contenu} : 42\,000 églises du catalogues Mérimée \\(\texttt{liste-des-immeubles-proteges-au-titre-des-monuments-historiques.csv})
+    \item \textbf{Contenu} : 47\,000 bâtiments protégés (i.e. églises, châteaux, hôtels, etc.) du catalogue Mérimée \\(\texttt{liste-des-immeubles-proteges-au-titre-des-monuments-historiques.csv})
 \end{itemize}
-Les jeux de données peuvent etre obtenu via les liens API ou avec curl -o suivit du nom du csv et du lien api qu'on peut retrouver ci dessus.
-Ces données, initialement en CSV, partagent des concepts communs (villes, batiments, localisations) permettent leur intégrations via RDF.
+Il est indispensable que les jeux de données aient des identifiants qui soient reconnus, afin de pouvoir trouver des liens via les \texttt{SPARQL Endpoints}.
 
-\section{Transformation et prétraitement}
+Les jeux de données peuvent etre obtenus via les liens API ou avec curl -o suivi du nom du csv et du lien api qu'on peut retrouver ci dessus.
+Ces données, initialement en CSV, partagent des concepts communs (villes, batiments, localisations) permettent leur intégration via RDF.
 
-Les fichciers CSV sont transformés en RDF via le notebook \texttt{preprocess.ipynb}.
-Cette étape produit :
+\section{Prétraitement}
+
+Les fichiers CSV sont d'abord dans un premier temps explorés grâce au notebook \texttt{preprocess.ipynb}, avec la librarie Python \texttt{pandas}. Durant cette étape, on décide quant aux colonnes à garder. Le gros du preprocessing réside dans l'extraction des églises parmi les bâtiments protégés; on crée ainsi \texttt{eglises.csv}. Voici les colonnes retenues en vue de la construction du KG:
 
 \begin{itemize}
-    \item \texttt{communes.ttl} : communes INSEE converties en instances de \texttt{City}
-    \item \texttt{eglises.ttl} : communes INSEE converties en instances de \texttt{Church}
-    \item \texttt{gares.ttl} : communes INSEE converties en instances de \texttt{Gare}
-    \item \texttt{link-*.ttl} : liens \texttt{owl:sameAs} et liens géographiques (régions, départements)
+    \item \texttt{communes.ttl} : code INSEE, nom, latitude et longitude du centre, URL Wikipedia, superficie en km², type de la commune, URL VilleDeReve, population, densité, altitude moyenne, code région et code département.
+    \item \texttt{gares.ttl} : nom, code UIC, code trigramme, nom de la commune, latitude, longitude
+    \item \texttt{eglises.ttl} : référence (ID Mérimée), titre, vocable, dénomination, latitude, longitude, adresse, commune, datation, siècle de construction, description, nature de la protection, liens externes, date de la dernière mise à jour
 \end{itemize}
 
+\section{Transformation des CSV}
+
+Ensuite, après avoir choisi les colonnes, on doit transformer les CSV en RDF. Pour cela on utilise \texttt{tarql}. Les fichiers RDF seront en \texttt{turtle}.
+
+On choisit différentes bases pour les trois fichiers RDF à construire:
+\begin{itemize}
+    \item \texttt{communes.ttl} : \url{https://id.insee.fr/geo/}
+    \item \texttt{gares.ttl} : \url{https://data.transport.data.gouv.fr/uic/}
+    \item \texttt{eglises.ttl} : \url{http://data.culture.fr/thesaurus/resource/ark:/67717/}
+\end{itemize}
+En général, on utilise \texttt{xsd} pour des types concrets, \texttt{geo} pour la longitude et latitude, et \texttt{schema} pour le reste.  
+
+Les commandes \texttt{tarql} suivent ce modèle:
+\begin{minted}{bash}
+tarql --delimiter ";" --encoding "UTF-8" "tarql/gares.rq" "data/gares-de-voyageurs.csv" > rdf/gares.ttl
+\end{minted}
 Ces fichiers RDF constituent la base de connaissances intégrée sur laquelle reposent l'ontologie RDFS et les requetes SPARQL du projet. Ils sont ensuite chargés dans le moteur Java dans la section suivante, qui applique le raisonnement RDFS et exéctue les requetes d'analyse.
 
+\section{Requêtes en SPARQL}
+
+On a écrit plusieurs requêtes \texttt{SPARQL} :
+\begin{itemize}
+    \item La liste des communes qui ont une gare mais pas d'église avec \texttt{MINUS}
+    \item La liste des communes sans gares avec \texttt{MINUS}
+    \item Les diocèses des églises des communes du Val d'Oise (département 95) avec une requête fédérée, avec \texttt{SERVICE}
+    \item Les églises du XVe siècle avec \texttt{FILTER}
+    \item Les églises dans la même région / département que Colmar (Haut-Rhin en Alsace)
+    \item Les communes de plus de 50000 habitants comptant (ou pas) églises ou gares avec \texttt{OPTIONAL} et \texttt{FILTER}
+    \item Les gares de l'Aveyron (département 07, en Occitanie) avec \texttt{FROM NAMED}
+    \item Les communes de l'Ardèche qui ont (ou pas) une gare avec \texttt{OPTIONAL}
+    \item Toutes les gares de Normandie avec expression de chemin.
+    \item Le nombre de gares par région avec \texttt{COUNT}
+    \item Le nombre d'églises par commune de plus de 10000 habitants avec \texttt{COUNT}
+    \item Le nombre d'églises et gares du Val d'Oise avec \texttt{GRAPH}
+\end{itemize}
+
+Les requêtes à exécuter sont en général en tête de chaque fichier \texttt{.sparql}, mais voici le modèle général :
+\begin{minted}{bash}
+arq (--data=[path/to/one.ttl])+ --query=path/to/query.sparql
+\end{minted}
+
+\section{Recherche des liens avec d'autres bases de données publiques}
+
+Ici on recherchera des liens avec d'autres bases de données pour lier nos noeuds du graphe de connaissances avec des ressources officielles. Ainsi on aura réellement des concepts en commun.
+
+On part de Wikidata, qui a une bonne interface aussi bien pour écrire des requêtes via leur bases de données, mais aussi pour rechercher des liens avec d'autres ressources ailleurs.
+
+On a choisi de relier les communes à celles de Wikidata et Geonames, les gares à celles de Wikidata et Geonames également, et les églises à celles de Wikidata et Clochers de France. On a appris l'existence de ces ressources extérieures et leur accès grâce à Wikidata. 
+
+Par exemple, imaginons qu'on veuille chercher des ressources extérieures à une commune, disons \href{https://www.wikidata.org/wiki/Q818702}{Saint-Gilles-Croix-de-Vie}. On est accueilli par l'interface du site, et lorsqu'on va dans la section \texttt{Identifiers}, on peut voir le code INSEE, ce qui indique que nos données sont bien reliables, ainsi que Wikidata et Geonames par exemple. Lorsqu'on pointe la souris sur une catégorie, on peut distinguer la propriété : exemple, Insee Municipality Code est P374. L'obtention des ressources de toutes les communes a été faite via le Wikidata SPARQL Endpoint, où on peut donc utiliser les nom des propriétés et ressources indiqués sur Wikidata.
+
+De ce fait, on a donc pu créer les CSVs, et donc les mettre en tarql, puis en RDF turtle, avec les fichiers link\_*. 
+
+Ces liens sont cruciaux si on veut faire des requêtes fédérées par exemple.
+
+\section{Création de l'ontologie}
+
+On arrive à l'étape où il faut créer un schéma RDFS avec une ontologie.
+
+Tout d'abord on crée l'ontologie \texttt{ontology.ttl} qui contient le schéma structurel de notre projet.
+
+Cette ontologie vise à modéliser le patrimoine français en décrivant des lieux géographiques, des divisions administratives et certains types de bâtiments remarquables, notamment les édifices religieux et les infrastructures ferroviaires. Elle repose sur les standards du Web sémantique (\texttt{RDF}, \texttt{RDFS}, \texttt{XSD}) et réutilise des vocabulaires reconnus tels que \texttt{Schema.org}, \texttt{Dublin Core Terms} et \texttt{WGS84 Geo}, afin de garantir l’interopérabilité des données.
+
+La classe centrale \texttt{Location} représente tout lieu géographique. Elle est spécialisée en \texttt{AdministrativeDivision} pour les entités administratives, elles-mêmes déclinées en \texttt{Region}, \texttt{Departement} et \texttt{Commune}. La classe \texttt{schema:City} est alignée sur \texttt{Commune}. Les structures bâties sont modélisées par la classe \texttt{Building}, qui est spécialisée en \texttt{ReligiousBuilding} (dont \texttt{Church}) et en \texttt{TransportInfrastructure} (dont \texttt{TrainStation}), avec des correspondances explicites vers les classes équivalentes de \texttt{Schema.org}.
+
+Les relations spatiales et administratives sont exprimées par la propriété générique \texttt{locatedIn}, spécialisée en \texttt{containedIn} et en propriétés plus précises telles que \texttt{inRegion}, \texttt{inDepartement} et \texttt{inCommune}. Les coordonnées géographiques sont décrites à l’aide des propriétés \texttt{geo:lat} et \texttt{geo:long}, regroupées sous \texttt{hasCoordinates}.
+
+L’ontologie propose également des propriétés descriptives pour le nommage et l’identification des ressources, ainsi que des informations démographiques, physiques, historiques et culturelles. Des propriétés spécifiques permettent enfin de représenter les codes de transport pour les gares et d’établir des liens vers des ressources externes, facilitant ainsi l’intégration dans un contexte de données liées.
+
 \section{Moteur Java SPARQL et raisonnement RDFS}
+
+L'ontologie crée, on peut enfin raisonner avec RDFS avec l'API Jena.
+
+Le fichier .java découle directement de celui du TP3b.
 
 Le programme \texttt{Rdfssparql.java} permet de charger les données RDF, d'appliquer un raisonneur RDFS et d'éxécuter des requetes SPARQL sur le modèle enrichi.
 
@@ -79,5 +155,18 @@ Il prend en entrée :
     \item et l'option \texttt{--newfacts} pour la requête uniquement sur les triplets dérivés.
 \end{itemize}
 
+Cela est compilable et exécutable via \texttt{Maven} 
+\begin{minted}{bash}
+mvn -q package
+mvn exec:java "-Dexec.mainClass=fr.bdspe.Rdfssparql" "-Dexec.args=--data rdf/communes.ttl --schema rdfs/ontology.ttl --query query_infer/communes_infer.sparql --reasoner default --format TTL
+\end{minted}
+
+\section{Conclusion}
+
+Ce projet a permis de construire et d’exploiter un graphe de connaissances intégrant plusieurs jeux de données publics relatifs aux communes, gares et églises françaises. La combinaison des requêtes \texttt{SPARQL} avec le raisonnement \texttt{RDFS} permet d’enrichir automatiquement les données et d’interroger le graphe à un niveau conceptuel plus abstrait, indépendamment des structures spécifiques des jeux de données d’origine.
+
+Le raisonnement \texttt{RDFS} facilite notamment la navigation dans les hiérarchies de classes et de propriétés, mais reste limité à des inférences structurelles simples et ne permet pas l’expression de contraintes ou de règles complexes. Des extensions possibles de ce travail incluent l’utilisation de schémas plus expressifs comme \texttt{OWL}, ainsi que l’intégration de nouveaux jeux de données patrimoniaux ou de transport afin d’enrichir davantage le graphe.
+
+Ce projet s’appuie sur les spécifications du W3C pour \texttt{RDF}, \texttt{RDFS} et \texttt{SPARQL}, la documentation d’Apache Jena, ainsi que sur les plateformes \texttt{data.gouv.fr}, \texttt{Schema.org} et \texttt{Wikidata}, qui ont constitué les principales sources méthodologiques et techniques.
 
 \end{document}

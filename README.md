@@ -158,7 +158,7 @@ arq --data=rdf/communes.ttl --data=rdf/eglises.ttl --data=rdf/link-eglises.ttl -
 Ensuite pour chercher les liens entre Insee, UIC vers Wikidata par exemple:
 Aller sur [l'endpoint Wikidata](https://query.wikidata.org). On nous donne plusieurs exemples, comme celle qui donne les chats. On peut donc facilement en déduire celles pour trouver les URI des communes, etc.
 
-Pour trouver les bons wdt et wd, -ici pour une commune-, rechercher la page wikidata d'une commune quelconque, disons [Ambérieu-en-Bugey](https://www.wikidata.org/wiki/Q192166). En début de page, on peut trouver `instante of`. Et quand on met la souris dessus, on trouve `Property:P31`. On fait de même pour connaître l'URI `commune of France`, ici `Q484170`. Et pour chercher l'identifiant INSEE, regarder dans la section `Identifiers` et regarder la propriété `INSEE municipality code`, ici `P374`.
+Pour trouver les bons wdt et wd, -ici pour une commune-, rechercher la page wikidata d'une commune quelconque, disons [Ambérieu-en-Bugey](https://www.wikidata.org/wiki/Q192166). En début de page, on peut trouver `instance of`. Et quand on met la souris dessus, on trouve `Property:P31`. On fait de même pour connaître l'URI `commune of France`, ici `Q484170`. Et pour chercher l'identifiant INSEE, regarder dans la section `Identifiers` et regarder la propriété `INSEE municipality code`, ici `P374`.
 
 On obtient donc la reqête 
 ```sparql
@@ -234,7 +234,7 @@ ORDER BY ?codeInsee
 
 ## Maven
 
-Le code Java doit être exécuté avec [Maven](https://maven.apache.org/download.cgi)
+Le code Java peut être exécuté avec [Maven](https://maven.apache.org/download.cgi)
 
 Compiler et exécuter (Maven)
 
