@@ -1,11 +1,10 @@
-# arq --namedgraph=https://id.insee.fr/geo/commune=rdf/communes.ttl --namedgraph=https://data.transport.data.gouv.fr/uic=rdf/gares.ttl --query=query/gare.sparql
+# Les communes de l'Ardèche qui ont une gare
+# arq --namedgraph=rdf/communes.ttl --namedgraph=rdf/gares.ttl --query=query/gare.sparql
 
 PREFIX schema: <http://schema.org/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?commune ?nom_commune ?nom_gare
-FROM <../rdf/communes.ttl>
-FROM NAMED <../rdf/gares.ttl>
 WHERE {
   GRAPH <../rdf/communes.ttl> {
     ?commune a schema:City ;
