@@ -1,0 +1,18 @@
+PREFIX : <http://example.org/patrimoine-francais#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Liste les ressources typées soit comme schema:City (données), soit comme :Commune (ontologie)
+SELECT DISTINCT ?s ?typeLabel
+WHERE {
+  {
+    ?s rdf:type schema:City .
+    BIND("schema:City" AS ?typeLabel)
+  }
+  UNION
+  {
+    ?s rdf:type :Commune .
+    BIND(":Commune" AS ?typeLabel)
+  }
+}
+ORDER BY ?s ?typeLabel

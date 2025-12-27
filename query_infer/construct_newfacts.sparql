@@ -1,0 +1,13 @@
+PREFIX : <http://example.org/patrimoine-francais#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Construit les triplets de types et de containment (exemples) — utile avec --newfacts
+CONSTRUCT {
+  ?s rdf:type :Commune .
+  ?s :containedIn ?parent .
+}
+WHERE {
+  ?s ?p ?o .
+  OPTIONAL { ?s :containedIn ?parent }
+  FILTER (?p = rdf:type || ?p = :containedIn || ?p = :inCommune)
+}

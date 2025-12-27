@@ -5,6 +5,7 @@
 @prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix : <http://example.org/patrimoine-francais#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 
 # Classe générale pour les lieux
 
@@ -235,3 +236,16 @@ dct:type rdfs:subPropertyOf :hasReligiousInfo ;
 
 schema:sameAs rdfs:subPropertyOf :hasExternalReference .
 rdfs:seeAlso rdfs:subPropertyOf :hasExternalReference .
+
+# Mappings additionnels pour faciliter l'interopérabilité avec les données
+# (permet d'utiliser indifféremment les termes `schema:` présents dans les fichiers RDF)
+schema:City owl:equivalentClass :Commune .
+schema:Church owl:equivalentClass :Church .
+schema:TrainStation owl:equivalentClass :TrainStation .
+schema:Gare owl:equivalentClass :TrainStation .
+
+schema:locatedIn owl:equivalentProperty :locatedIn .
+schema:containedIn owl:equivalentProperty :containedIn .
+schema:name owl:equivalentProperty :hasName .
+schema:codeUIC owl:equivalentProperty :hasTransportCode .
+schema:codeTrigramme owl:equivalentProperty :hasTransportCode .

@@ -5,11 +5,11 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX schema: <http://schema.org/>
 
-SELECT ?entity ?nom (GROUP_CONCAT(DISTINCT ?type; separator=", ") AS ?types)
+SELECT ?entity (COALESCE(?label, ?name) AS ?displayName) (GROUP_CONCAT(DISTINCT ?type; separator=", ") AS ?types)
 WHERE {
-    ?entity rdf:type :Location ; # Cette fois ci on utilise Location, propre au schéma décrit
-            rdfs:label ?nom ; # Au lieu de schema:name on utilise rdfs:label
-            rdf:type ?type .
+    ?entity rdf:type ?type .
+    OPTIONAL { ?entity rdfs:label ?label }
+    OPTIONAL { ?entity schema:name ?name }
 }
-GROUP BY ?entity ?nom
+GROUP BY ?entity ?label ?name
 LIMIT 10

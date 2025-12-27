@@ -20,9 +20,11 @@
 
 \tableofcontents
 
+\newpage
+
 \section{Introduction}
 
-Ce projet s'inscrit dans le cadre du DM ``Knowledge graphs et raisonnement'' qui vise à démontrer les capacité du Web sémantiue pour intégrer et analyser des données.
+Ce projet s'inscrit dans le cadre du DM ``Knowledge graphs et raisonnement'' qui vise à démontrer les capacités du Web sémantique pour intégrer et analyser des données.
 
 On a ici décidé de construire un KG à partir de trois datasets principaux: les communes, gares et églises de France.
 
@@ -139,7 +141,9 @@ L’ontologie propose également des propriétés descriptives pour le nommage e
 
 \section{Moteur Java SPARQL et raisonnement RDFS}
 
-L'ontologie crée, on peut enfin raisonner avec RDFS avec l'API Jena.
+\subsection{Code source pour le raisonnement RDFS}
+
+L'ontologie créée, on peut enfin raisonner avec RDFS avec l'API Jena.
 
 Le fichier .java découle directement de celui du TP3b.
 
@@ -149,7 +153,7 @@ Il prend en entrée :
 \begin{itemize}
     \item un ou plusieurs fichiers de données RDF (\texttt{(--date communes.ttl ...)}),
     \item un fichier de requete SPARQL (\texttt{-- query nb\_gares\_regions.sparql}),
-    \item un schéma RDFS (\texttt{--schema ontolody.ttl}),
+    \item un schéma RDFS (\texttt{--schema ontology.ttl}),
     \item une option de raisonnement (\texttt{-- reasoner full|default|simple|none}),
     \item une option de format de sortie (\texttt{--format TURTLE})
     \item et l'option \texttt{--newfacts} pour la requête uniquement sur les triplets dérivés.
@@ -160,6 +164,15 @@ Cela est compilable et exécutable via \texttt{Maven}
 mvn -q package
 mvn exec:java "-Dexec.mainClass=fr.bdspe.Rdfssparql" "-Dexec.args=--data rdf/communes.ttl --schema rdfs/ontology.ttl --query query_infer/communes_infer.sparql --reasoner default --format TTL
 \end{minted}
+
+\subsection{Comparaison avec et sans inférence}
+
+Le code créé, on peut alors regarder ce que donne le résultat de certaines requêtes avec ou sans inférence.
+
+Par exemple, le fichier \texttt{communes\_infer\_types.sparql} donne les types des entités. Sans inférence, les communes sont donnés comme étant des \texttt{schema:City} alors qu'avec inférence, ils sont des ressources, des classes, etc. De même pour les églises, les régions par exemple. 
+
+En clair, le raisonnement RDFS permet d'enrichir le KG en constituant une base de connaissances plus grande.
+
 
 \section{Conclusion}
 

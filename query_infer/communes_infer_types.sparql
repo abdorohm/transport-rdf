@@ -1,0 +1,16 @@
+PREFIX : <http://example.org/patrimoine-francais#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+
+# Liste d'exemples montrant comment des ressources typées (ex: schema:City)
+# sont remontées vers des classes supérieures via rdfs:subClassOf (:Commune, :AdministrativeDivision, :Location)
+SELECT ?entity (COALESCE(?label, ?name) AS ?displayName) (GROUP_CONCAT(DISTINCT ?type; separator=", ") AS ?types)
+WHERE {
+  ?entity rdf:type ?type .
+  OPTIONAL { ?entity rdfs:label ?label }
+  OPTIONAL { ?entity schema:name ?name }
+}
+GROUP BY ?entity ?label ?name
+ORDER BY ?entity
+LIMIT 20

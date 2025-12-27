@@ -8,104 +8,93 @@ Les données principales sont celles des communes de France, les gares de France
 
 Ce README sert uniquement à donner un court contexte au projet. Pour plus de détails, voir le rapport.
 
-## Structure du projet (pour l'instant)
+## Structure du projet
 
 ```bash
-C:.
-│   pom.xml
-│   README.md
-│
-├───data
-│       communes-france-2025.csv
-│       eglises-de-france.csv
-│       gares-de-voyageurs.csv
-│       link-communes.csv
-│       link-departements.csv
-│       link-eglises.csv
-│       link-gares.csv
-│       link-regions.csv
-│       preprocess.ipynb
-│
-├───data-a-supprimer
-│       adresses-des-bibliotheques-publiques.csv
-│       bibliotheques.rq
-│       bibliotheques.ttl
-│       bibliotheques_clean.csv
-│       liste-des-immeubles-proteges-au-titre-des-monuments-historiques.csv
-│
-├───query
-│       communes_avec_gare_ss_eglise.sparql
-│       communes_sans_gares.sparql
-│       eglises_15siecle.sparql
-│       eglises_gare_colmar.sparql
-│       eglise_diocese.sparql
-│       gare.sparql
-│       gares.sparql
-│       gares_ardeche.sparql
-│       gares_normandie.sparql
-│       gare_eglises_50000.sparql
-│       nb_eglises_regions.sparql
-│       nb_gares_regions.sparql
-│       nb_gare_eglise_val_doise.sparql
-│       test_superclasses.sparql
-│
-├───query_infer
-│       communes_infer.sparql
-│
-├───rdf
-│       communes.ttl
-│       eglises.ttl
-│       gares.ttl
-│       link-communes.ttl
-│       link-departements.ttl
-│       link-eglises.ttl
-│       link-gares.ttl
-│       link-regions.ttl
-│
-├───rdfs
-│       ontology.ttl
-│
-├───src
-│   │   Rdfssparql$Options.class
-│   │
-│   └───main
-│       └───java
-│           └───fr
-│               └───bdspe
-│                       Rdfssparql.java
-│
-├───target
-│   │   bdspe-dm1-0.1.0.jar
-│   │   original-bdspe-dm1-0.1.0.jar
-│   │
-│   ├───classes
-│   │   └───fr
-│   │       └───bdspe
-│   │               Rdfssparql$Options.class
-│   │               Rdfssparql.class
-│   │
-│   ├───generated-sources
-│   │   └───annotations
-│   ├───maven-archiver
-│   │       pom.properties
-│   │
-│   ├───maven-status
-│   │   └───maven-compiler-plugin
-│   │       └───compile
-│   │           └───default-compile
-│   │                   createdFiles.lst
-│   │                   inputFiles.lst
-│   │
-│   └───test-classes
-└───tarql
-        communes.rq
-        eglises.rq
-        gares.rq
-        link-communes.rq
-        link-departements.rq
-        link-eglises.rq
-        link-gares.rq
-        link-regions.rq
+.
+├── README.md
+├── data
+│   ├── communes-france-2025.csv
+│   ├── eglises-de-france.csv
+│   ├── gares-de-voyageurs.csv
+│   ├── link-communes.csv
+│   ├── link-departements.csv
+│   ├── link-eglises.csv
+│   ├── link-gares.csv
+│   ├── link-regions.csv
+│   └── preprocess.ipynb
+├── pom.xml
+├── query
+│   ├── communes_avec_gare_ss_eglise.sparql
+│   ├── communes_sans_gares.sparql
+│   ├── eglise_diocese.sparql
+│   ├── eglises_15siecle.sparql
+│   ├── eglises_gare_colmar.sparql
+│   ├── gare.sparql
+│   ├── gare_eglises_50000.sparql
+│   ├── gares.sparql
+│   ├── gares_ardeche.sparql
+│   ├── gares_normandie.sparql
+│   ├── nb_eglises_regions.sparql
+│   ├── nb_gare_eglise_val_doise.sparql
+│   └── nb_gares_regions.sparql
+├── query_infer
+│   ├── README_INFER.md
+│   ├── communes_infer.sparql
+│   ├── communes_infer_types.sparql
+│   ├── compare_types.sparql
+│   └── construct_newfacts.sparql
+├── rapport
+│   ├── rapport.pdf
+│   └── rapport.tex
+├── rdf
+│   ├── communes.ttl
+│   ├── eglises.ttl
+│   ├── gares.ttl
+│   ├── link-communes.ttl
+│   ├── link-departements.ttl
+│   ├── link-eglises.ttl
+│   ├── link-gares.ttl
+│   └── link-regions.ttl
+├── rdfs
+│   └── ontology.ttl
+├── src
+│   ├── Rdfssparql$Options.class
+│   └── main
+│       └── java
+│           └── fr
+│               └── bdspe
+│                   └── Rdfssparql.java
+├── target
+│   ├── bdspe-dm1-0.1.0.jar
+│   ├── classes
+│   │   └── fr
+│   │       └── bdspe
+│   │           ├── Rdfssparql$Options.class
+│   │           └── Rdfssparql.class
+│   ├── generated-sources
+│   │   └── annotations
+│   ├── maven-archiver
+│   │   └── pom.properties
+│   ├── maven-status
+│   │   └── maven-compiler-plugin
+│   │       └── compile
+│   │           └── default-compile
+│   │               ├── createdFiles.lst
+│   │               └── inputFiles.lst
+│   ├── original-bdspe-dm1-0.1.0.jar
+│   └── test-classes
+└── tarql
+    ├── communes.rq
+    ├── eglises.rq
+    ├── gares.rq
+    ├── link-communes.rq
+    ├── link-departements.rq
+    ├── link-eglises.rq
+    ├── link-gares.rq
+    └── link-regions.rq
+
+25 directories, 57 files
 ```
 
 ### Racine
@@ -114,13 +103,13 @@ C:.
 2) pom.xml permet de setup Maven avec les dépendances.
 
 ## Répertoires
-1) `data` contient les csv bruts extraits pour créer les données rdf. `preprocess.ipynb` aura servi à extraire uniquement les églises du csv principal des monuments.
+1) `data` contient les données sous format CSV (i.e. comma-separated values) bruts extraits pour créer les données RDF. `preprocess.ipynb` aura servi à extraire uniquement les églises du csv principal des monuments.
 
-2) `query` contient les requêtes principales en SPARQL. Il suffit de donner les .ttl nécessaires pour que les requêtes puissent s'exécuter.
+2) `query` contient les requêtes principales en SPARQL. Il suffit de donner les .ttl nécessaires à `arq` pour que les requêtes puissent s'exécuter.
 
 3) `query_infer` contient les requêtes nécéssitant l'inférence pour bien tester l'ontologie.
 
-4) `rdf` contient les différents .ttl, qui sont les données rdf, sous format turtle.
+4) `rdf` contient les ddonnées .ttl, qui sont les données rdf, sous format turtle.
 
 5) `rdfs` contient l'unique `ontologie.ttl` qui est le schéma rdfs.
 
@@ -132,12 +121,14 @@ C:.
 
 ## Exécuter les tarql
 
+En général, les requêtes ressemblent à ça:
+
 ```bash
 tarql [--delimiter ";"] ['encoding "UTF-8'] "path/to/.rq" "path/to/.csv" [> output.ttl]
 ```
 Exemple pour gares.rdf:
 ```bash
-tarql --delimiter ";" --encoding "UTF-8" "tarql\gares.rq" "data\gares-de-voyageurs.csv" > gares.ttl
+tarql --delimiter ";" --encoding "UTF-8" "tarql\gares.rq" "data\gares-de-voyageurs.csv" > rdf/gares.ttl
 ```
 ## Exécuter les sparql
 
